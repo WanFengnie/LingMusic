@@ -1,217 +1,230 @@
-<p align="center">
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/assets/icon.png?v=2" width="128" alt="泠音乐 Ling Music"/>
-</p>
+<div align="center">
+  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/assets/icon.png?v=2" width="112" alt="泠音乐 Ling Music" />
 
-<h1 align="center">泠音乐</h1>
-<h4 align="center">Ling Music</h4>
-<p align="center">纯原生渲染的现代跨平台音乐播放器</p>
-<p align="center">Windows &amp; Android &amp; MacOS(beta)</p>
-<p align="center">Avalonia 原生渲染 · Windows / Android / macOS 多端 · 无 WebView、无 Electron</p>
+  <h1>泠音乐 · Ling Music</h1>
 
-<p align="center">
-  <img alt=".NET 10" src="https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white">
-  <img alt="Avalonia UI" src="https://img.shields.io/badge/UI-Avalonia%2012.1.2-8b5cf6?logo=avaloniaui&logoColor=white">
-  <img alt="Platform" src="https://img.shields.io/badge/Platform-Windows%20%7C%20Android%20%7C%20macOS-0e7a0d">
-  <img alt="Version" src="https://img.shields.io/github/v/release/WanFengnie/LingMusic?label=Version&amp;color=FC3C44">
-</p>
+  <p>纯原生渲染的现代跨平台音乐播放器</p>
+  <p>Avalonia 原生渲染 · 无 WebView、无 Electron</p>
 
-<p align="center">
-  本软件主体为 <b>本地音乐播放器</b><br>
-  网易云音乐与 QQ 音乐接口仅供学习研究<br>
-  如构成侵权，将立即删除相关内容与能力<br>
-  请尊重版权，支持正版
-</p>
+  <p>
+    <a href="https://lingmusic.cruxs.net/"><img alt="Website" src="https://img.shields.io/badge/Website-lingmusic.cruxs.net-18181b?style=flat" /></a>
+    <a href="https://github.com/WanFengnie/LingMusic/releases"><img alt="Download" src="https://img.shields.io/github/v/release/WanFengnie/LingMusic?label=Download&style=flat&color=FC3C44" /></a>
+    <img alt=".NET 10" src="https://img.shields.io/badge/.NET-10-512BD4?style=flat&logo=dotnet&logoColor=white" />
+    <img alt="Avalonia 12.1.2" src="https://img.shields.io/badge/Avalonia-12.1.2-8b5cf6?style=flat&logo=avaloniaui&logoColor=white" />
+  </p>
+
+  <p><code>Windows</code> · <code>Android</code> · <code>macOS</code> · <code>iOS</code></p>
+</div>
+
+<div align="center">
+  <p>
+    本软件主体为 <strong>本地音乐播放器</strong>，网易云音乐与 QQ 音乐接口仅供学习研究<br />
+    如构成侵权，将立即删除相关内容与能力；请尊重版权，支持正版
+  </p>
+</div>
 
 ## 界面预览
 
-### Windows 桌面端
+> 截图更新中，以下为新版预览排版骨架
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/desktop-rounded.webp" width="49%" alt="播放页 · 圆角封面">
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/desktop-vinyl.webp" width="49%" alt="播放页 · 黑胶封面">
-</p>
+### 桌面端（Windows / macOS）
 
+<!-- 精选双列预览（推荐宽度 49%） -->
+<!--
 <p align="center">
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/desktop-pixel.webp" width="49%" alt="播放页 · 像素封面">
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/desktop-home.webp" width="49%" alt="现在就听">
-</p>
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/desktop-list-flat.webp" width="49%" alt="首页 · 扁平化主题">
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/desktop-local.webp" width="49%" alt="本地歌单">
-</p>
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/desktop-list-island.webp" width="49%" alt="歌曲列表 · 浮岛主题">
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/desktop-poster.webp" width="49%" alt="歌单 · 海报墙">
-</p>
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/desktop-stage-neon.webp" width="49%" alt="歌词模式 · 霓虹特效">
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/desktop-playsettings.webp" width="49%" alt="播放与歌词设置">
+  <img src="" width="49%" alt="播放页 · 圆角封面" />
+  <img src="" width="49%" alt="播放页 · 黑胶 / 像素封面" />
 </p>
 <p align="center">
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/assets/shot-win-lyric.png" width="62%" alt="桌面歌词">
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/assets/shot-win-mini.png" width="31%" alt="迷你播放">
+  <img src="" width="49%" alt="主界面 · 扁平 / 浮岛风格" />
+  <img src="" width="49%" alt="画布（Beta）/ 歌单海报墙" />
 </p>
+-->
 
-### Android 移动端
+<details>
+<summary>展开查看更多桌面端截图</summary>
 
+<!-- 更多桌面端截图（舞台特效 / 桌面歌词 / 迷你播放器 / 设置面板等） -->
+
+</details>
+
+### 手机端（Android / iOS）
+
+<!-- 精选四列竖屏预览（推荐宽度 24%） -->
+<!--
 <p align="center">
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/phone-home.webp" width="24%" alt="首页">
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/phone-lyrics-ruby.webp" width="24%" alt="歌词页">
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/phone-home-purple.webp" width="24%" alt="首页">
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/phone-queue.webp" width="24%" alt="播放队列">
+  <img src="" width="24%" alt="手机端首页" />
+  <img src="" width="24%" alt="手机端播放页" />
+  <img src="" width="24%" alt="手机端歌词与注音" />
+  <img src="" width="24%" alt="手机端播放队列" />
 </p>
+-->
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/phone-lyrics.webp" width="24%" alt="全屏歌词">
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/phone-local.webp" width="24%" alt="本地歌单">
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/phone-settings.webp" width="24%" alt="设置">
-</p>
+<details>
+<summary>展开查看更多手机端截图</summary>
 
+<!-- 更多手机端截图（舞台弹窗 / 浅色模式 / 本地曲库等） -->
+
+</details>
+
+### 平板与折叠屏
+
+<!-- 精选三列大屏预览（推荐宽度 32%；超宽横屏图建议 49% 单独一行） -->
+<!--
 <p align="center">
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/tablet-home.webp" width="32%" alt="大屏首页">
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/tablet-nowplaying.webp" width="32%" alt="大屏播放页">
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/tablet-flow.webp" width="32%" alt="横屏封面流">
+  <img src="" width="32%" alt="大屏首页" />
+  <img src="" width="32%" alt="大屏播放页" />
+  <img src="" width="32%" alt="横屏 / 悬停形态" />
 </p>
+-->
+
+<details>
+<summary>展开查看更多平板与折叠屏截图</summary>
+
+<!-- 更多大屏 / 折叠屏截图 -->
+
+</details>
 
 ## 下载
-**目前本项目的原始发布地址只有 [**GitHub**](https://github.com/WanFengnie/LingMusic)，其他渠道均为第三方转载，与本项目无关**
+**目前本项目的原始发布地址只有 [GitHub](https://github.com/WanFengnie/LingMusic) 与 [官网](https://lingmusic.cruxs.net/)，其他渠道均为第三方转载，与本项目无关**
 
-请到 [Releases](https://github.com/WanFengnie/LingMusic/releases) 下载最新发行版产物：
-- **Windows 桌面端**：下载 `LingMusic-v*.*.*.zip`，解压后双击其中的 `Ling.exe` 运行
-- **Android 移动端**：下载 `LingMusic-v*.*.*.apk` 直接安装
-- **MacOS 桌面端**：下载 LingMusic-v*.*.*-mac-arm64.dmg，打开后把「泠音乐」拖进「应用程序」
+请前往 [Releases](https://github.com/WanFengnie/LingMusic/releases) 下载最新发行版产物：
 
-要求：
-- Windows：Windows 10 及以上（x64）
-- Android：Android 8.0 (API 26) 及以上（ARM64）
-- macOS：macOS 14 及以上（仅支持 Apple 芯片）
-
-
+| 平台 | 架构 | 发行包文件名 | 最低系统要求 | 安装方式 |
+| :--- | :--- | :--- | :--- | :--- |
+| **Windows** | x64 | `LingMusic-v*.*.*.zip` | Windows 10 及以上 | 解压后运行 `Ling.exe` |
+| **Windows** | ARM64 | `LingMusic-v*.*.*-win-arm64.zip` | Windows 10 / 11 ARM64 | 解压后运行 `Ling.exe` |
+| **Android** | ARM64 | `LingMusic-v*.*.*.apk` | Android 8.0 (API 26) 及以上 | 下载 `.apk` 直接安装 |
+| **macOS** | Apple Silicon | `LingMusic-v*.*.*-mac-arm64.dmg` | macOS 14.0 及以上 | 打开 `.dmg`，拖入「应用程序」 |
+| **iOS** | ARM64 | `LingMusic-v*.*.*.ipa` | iOS 15.0 及以上 | 下载 `.ipa` 后通过侧载/自签工具安装 |
 
 ## 安全/首次运行提示
 
-**病毒查杀与误报说明**：因个人项目未购买商业数字签名证书，Windows SmartScreen 或部分杀毒软件可能将未签名的可执行程序标记为“未知发布者”或产生误报拦截。程序无任何恶意代码或后台后门，可点击“仍要运行”或添加到安全信任名单，亦可上传至第三方查毒平台自行检测
+因个人免费项目未购买商业数字签名证书或加入苹果开发者公证计划，Windows SmartScreen、部分杀毒软件或 macOS Gatekeeper 可能将程序标记为“未知发布者”或拦截运行；程序无任何恶意代码或后台后门，可按对应平台说明放行，或自行上传查毒检测
 
-首次运行可能出现 “Windows 已保护你的电脑”。这是因为个人免费项目未购买代码签名证书，Windows 对所有未签名的新程序都会如此，并非病毒提示。按下面任一种方式处理即可。
+<details>
+<summary>Windows 安装与 SmartScreen 放行说明</summary>
 
-**Windows 安装说明：**
-**方式一：解除锁定（推荐，只对本程序生效，当前版本永久）**
+首次运行可能出现 “Windows 已保护你的电脑”，并非病毒提示，按下面任一种方式处理即可：
 
-1. 下载到 zip 后，先右键这个 **压缩包** → **属性**
-2. 底部若有“此文件来自其他计算机…”，勾选 **解除锁定** → **确定**
-3. 再解压，之后双击运行不再提示
+1. **方式一：解除锁定（推荐，只对本程序生效，当前版本永久）**
+   - 下载到 zip 后，右键 **压缩包** → **属性** → 底部若出现“此文件来自其他计算机…”，勾选 **解除锁定** → **确定**，再解压运行
+   - *若已解压，可对解压目录里的 `Ling.exe` 做同样的「属性 → 解除锁定」*
+2. **方式二：直接放行这一次**
+   - 在提示框点 **更多信息 → 仍要运行**（下次启动仍会弹出）
+3. **方式三：关闭 SmartScreen**
+   - 设置 → 隐私和安全性 → Windows 安全中心 → 应用和浏览器控制 → “基于信誉的保护”设置 → 关闭“检查应用和文件”
+   - > ⚠️ 这会对**所有**程序关闭微软下载检查，降低系统防护，仅在你清楚风险时使用
 
-> 若已解压，可对解压目录里的 `Ling.exe` 做同样的“属性 → 解除锁定”。
+</details>
 
-**方式二：直接放行这一次**
+<details>
+<summary>macOS 首次打开放行说明</summary>
 
-在提示框点 **更多信息 → 仍要运行**。下次启动仍会弹出。
+项目未加入苹果开发者计划、未经苹果公证，首次打开会被系统拦截（或提示“已损坏无法打开”）：
 
-**方式三：关闭 SmartScreen**
+1. **方式一：只放行本程序（推荐，当前版本永久）**
+   - 终端执行：`xattr -cr /Applications/Ling.app`，之后双击即可打开
+   - 或在「应用程序」里右键「泠音乐」→「打开」→ 再点「打开」（换新版需重做）
+2. **方式二：全局关闭来源检查**
+   - 终端执行：`sudo spctl --master-disable`，之后系统设置的「隐私与安全性」里会多出「任何来源」选项
+   - > ⚠️ 这会对**所有**应用关闭 Gatekeeper 来源检查，降低系统安全性，仅在你清楚风险时使用；系统更新后可能自动恢复
 
-设置 → 隐私和安全性 → Windows 安全中心 → 应用和浏览器控制 → “基于信誉的保护”设置 → 关闭“检查应用和文件”。
+</details>
 
-> ⚠️ 这会对**所有**程序关闭微软的下载检查，降低系统对恶意软件的防护，仅在你清楚风险时使用。
+<details>
+<summary>iOS 侧载安装提示</summary>
 
-**MacOS 安装说明:**
-<br>项目未加入苹果开发者计划，应用没有经过苹果公证，首次打开会被系统拦截。
+- 本项目暂未上架 App Store，需下载 `.ipa` 后通过侧载 / 自签工具安装
+- 首次打开若提示「未受信任的开发者」或需开启「开发者模式」，请在系统「设置 → 通用 → VPN 与设备管理」中信任对应证书，或在「隐私与安全性」中开启开发者模式后重启生效
 
-**方式一：只放行本程序（推荐，当前版本永久）**
-- 终端执行：`xattr -cr /Applications/Ling.app`，之后双击即可打开（新版 macOS 若报“已损坏无法打开”，用此条）
-- 或在「应用程序」里右键「泠音乐」→「打开」→ 再点「打开」（对当前这份放行，换新版需重做）
-
-**方式二：全局关闭来源检查**
-- 终端执行：`sudo spctl --master-disable`，之后系统设置的「隐私与安全性」里会多出「任何来源」选项
-
-> ⚠️ 这会对**所有**应用关闭 Gatekeeper 来源检查，降低系统安全性，仅在你清楚风险时使用；新系统可能自动恢复。
+</details>
 
 ## 功能
 
 ### 1. 本地曲库
 - 支持主流音频格式：
-  - **无损音频**：FLAC、WAV、AIFF（.aiff / .aif）、APE
+  - **无损音频**：FLAC、WAV、AIFF（`.aiff` / `.aif`）、APE
   - **常见音频**：MP3、AAC / M4A、OPUS、OGG、WMA
-  - *注：Windows 推荐 MP3 / FLAC / WAV / AIFF / AAC；Android 推荐 MP3 / FLAC / WAV / AAC / OPUS / OGG。*
 - 曲库内容来自手动添加的文件夹与文件，不扫描未指定的路径
 - 音频标签（标题、艺人、专辑）可在程序内编辑，保存时写回文件
-- 默认情况下封面读内嵌图  歌词读内嵌歌词，其次读同目录 `.lrc`
-- 移除单曲默认不删除文件（隐藏到下次重新导入该文件夹）；勾选「删除本地」时删除文件与同名 `.lrc`
+- 封面优先读取内嵌图；歌词优先读取内嵌歌词，其次读取同目录 `.lrc`
+- 移除单曲默认不删除文件（隐藏到下次重新导入该文件夹）；勾选「删除本地」时同时删除音频文件与同名 `.lrc`
 
-### 2. 界面与功能
-- 主题：扁平化、浮岛
-- 背景风格：流光、流沙、纯色；
-- 动态流动：自然流动、平缓呼吸、静态沉浸
-- 封面样式：圆角封面、黑胶唱片、像素封面
-- 强调色：跟随封面取色、固定色或自定义取色盘
-- 低性能模式：减少动效模式，毛玻璃可切换为非实时模糊或纯色
-- 仅歌词模式/舞台模式：支持九种特效与闲置自动沉浸
-- 界面缩放与播放控件大小可调
-- 歌词偏移、字号、字重可调；非当前句的字号、透明度、模糊可分别设置
-- 逐字歌词；日文歌词罗马音/平假名/片假名注音（无数据时内置强制算法）；双语翻译对照
-- 桌面端：桌面歌词窗口、迷你播放器窗口，可关闭到系统托盘
-- 移动端：适配手机、平板、折叠屏及悬停形态
-- 播放设置：倍速播放、定时关闭、快捷键
-- 声音设置:输出设备更改、无缝播放、淡入淡出、音量均衡、均衡器、Windows音频独占、Android 14+ 支持 USB 解码器直出
-- 设置备份与迁移（导出 / 导入）
+### 2. 界面与主题
+- **界面风格与色彩**：扁平、浮岛、画布（Beta）三种界面风格；主界面支持浅色、深色、跟随系统与封面取色；强调色支持跟随封面、黑白反转与自定义取色盘
+- **背景、材质与动效**：流光、流沙、纯色三种背景，支持自然流动、平缓呼吸与静态；实时毛玻璃支持模糊度与透明度调节，低性能模式下可切为非实时模糊或纯色，并提供「减少动效」与动效强度选项
+- **封面与视图**：播放页提供圆角封面、黑胶唱片、像素封面三种样式；歌单支持列表、磁贴、海报墙视图
+- **画布（Beta）**：以自由平铺的歌单封面墙浏览曲库，以文件管理器为灵感设计层级关系，支持自定义歌单封面、滚轮缩放格子大小与拖拽排序
+- 支持界面缩放与播放控件大小调整
 
-### 3. 在线音源
-- 音源：本地、网易云音乐、QQ 音乐
-- 网易云音乐与 QQ 音乐使用 App 扫码登录
-- 我喜欢的音乐与账号侧同步
-- 音质档位按音源分别设置（须账户自有会员 无任何破解）
-- 可浏览：搜索歌曲歌手、每日推荐、排行榜、账号歌单（自建与收藏）
+### 3. 歌词与舞台
+- 逐字歌词显示；日文歌词支持罗马音 / 平假名 / 片假名注音（无外部注音数据时内置算法生成）；支持双语翻译对照
+- 歌词时间偏移、字号、字重可调；非当前句的字号、透明度、模糊度可分别设置
+- 仅歌词模式支持九种舞台特效、对齐方式调整与闲置自动隐藏控件
+- 支持长按或右键多选复制歌词
+
+### 4. 播放与声音
+- 支持倍速播放、定时关闭、全局 / 应用内快捷键
+- 支持输出设备切换、无缝播放、淡入淡出、音量均衡与均衡器
+- 支持 Windows 音频独占输出与 Android 14+ USB 解码器直出
+
+### 5. 音源与数据
+- 可选接入网易云音乐、QQ 音乐，与本地曲库自由切换
+- 网易云音乐与 QQ 音乐均使用官方 App 扫码登录
+- 我喜欢的音乐与收藏歌单支持账号侧同步
+- 音质档位按音源分别设置（须账户自有会员，无任何破解或解灰）
+- 支持搜索歌曲 / 歌手、每日推荐、排行榜、账号自建与收藏歌单
 - 音频缓存：可开关，可设容量上限与缓存目录
+- 支持设置导出与导入迁移
+
+### 6. 各端形态适配
+- **Windows**：独立桌面歌词窗口、迷你播放器窗口、关闭到系统托盘
+- **macOS**：原生窗口与系统托盘适配、桌面歌词与迷你播放
+- **Android**：适配手机、平板、折叠屏及悬停形态，支持高刷新率屏幕
+- **iOS**：适配手机与 iPad 安全区、系统深浅色与状态栏自适应
 
 ## 隐私处理
 
-- **数据本地化存储**：程序所有配置参数、歌单数据、曲库索引及播放记忆均保存在当前设备的本地系统目录（Windows：`%APPDATA%\Ling`；Android：应用私有数据目录），不部署任何外部数据收集或中转服务。
-- **登录凭据保护**：程序不收集或保存账号明文密码。第三方平台登录凭据（Cookie / Token）在 Windows 端采用 Windows DPAPI（数据保护应用程序编程接口）进行硬件绑定加密，仅限当前 Windows 用户会话具备解密权限；Android 端仅保存在应用私有存储中，受系统应用沙箱隔离，其它应用无法读取。
-- **登录资料缓存**：登录成功后会把**用户资料**（用户 ID、昵称、头像地址、会员类型、签名，**不含任何可用于登录的凭据**）缓存在同一份 `settings.json` 中，用于冷启动时立即显示已登录状态、无需等接口返回；未登录状态不会写入，登出或凭据失效时会一并清除。
-- **磁盘读取权限边界**：文件扫描操作仅限于明确选定或添加的目标目录与文件，不访问未授权的系统路径，不执行全盘遍历扫描。Android 端仅在你授予媒体 / 存储权限后读取本地音乐，拒绝授权不影响在线音源播放。
-- **网络通信边界**：网络交互仅与对应官方音乐服务接口直接建立安全连接（HTTPS）以获取音频流与元数据，程序内不包含任何遥测（Telemetry）、用户行为追踪或第三方广告代码。
+- **数据本地化存储**：程序所有配置参数、歌单数据、曲库索引及播放记忆均保存在当前设备的本地系统目录或应用沙箱内，不部署任何外部数据收集或中转服务
+- **登录凭据保护**：程序不收集或保存账号明文密码；第三方平台登录凭据（Cookie / Token）在 Windows 端采用 Windows DPAPI 进行硬件绑定加密，仅限当前 Windows 用户会话解密；macOS / Android / iOS 端均保存在各自系统应用沙箱或私有目录中，受系统隔离保护
+- **登录资料缓存**：登录成功后会把**用户资料**（用户 ID、昵称、头像地址、会员类型、签名，**不含任何可用于登录的凭据**）缓存在 `settings.json` 中，用于冷启动时立即显示已登录状态；未登录状态不会写入，登出或凭据失效时会一并清除
+- **磁盘读取权限边界**：文件扫描操作仅限于明确选定或添加的目标目录与文件，不访问未授权的系统路径，不执行全盘遍历扫描；Android 端仅在你授予媒体 / 存储权限后读取本地音乐，拒绝授权不影响在线音源播放
+- **网络通信边界**：网络交互仅与对应官方音乐服务接口直接建立安全连接（HTTPS）以获取音频流与元数据，程序内不包含任何遥测（Telemetry）、用户行为追踪或第三方广告代码
 
 ## 数据存储
 
-| 内容 | 位置 |
-|------|------|
-| 设置、登录态（含上次登录的用户资料缓存）、歌单、播放记忆 | `%APPDATA%\Ling\settings.json` |
-| 本地曲库索引 | `%APPDATA%\Ling\local_library.json` |
-| 内嵌封面缓存 | `%LOCALAPPDATA%\Ling\covers` |
-| 在线封面磁盘缓存 | `%LOCALAPPDATA%\Ling\imgcache` |
+| 平台 | 配置、歌单与播放记忆 | 本地曲库索引与缓存 |
+| :--- | :--- | :--- |
+| **Windows** | `%APPDATA%\Ling\settings.json` | `%APPDATA%\Ling\local_library.json`；缓存位于 `%LOCALAPPDATA%\Ling\covers`、`%LOCALAPPDATA%\Ling\imgcache` |
+| **macOS** | `~/Library/Application Support/Ling/settings.json` | `~/Library/Application Support/Ling/`（索引与 `covers`、`imgcache`） |
+| **Android** | 应用私有数据目录（`/data/data/<包名>/`） | 位于应用私有数据目录（含 `local_library.json`、`covers`、`imgcache`）；卸载或清除应用数据即可一并删除 |
+| **iOS** | 沙箱 `Library/Application Support/Ling/` | 位于沙箱 `Library/Application Support/Ling/`（含索引与缓存）；本地音乐可放在「文件」App 可见的 `Documents/Music/` 目录 |
 
-> 以上为 Windows 端路径。Android 端上述数据均保存在应用私有数据目录（`/data/data/<包名>/`），卸载应用或在系统设置中清除应用数据即可一并删除；音频缓存目录可在设置中自定义。
+> 音频缓存目录可在设置中自定义；卸载应用或删除对应数据目录即可清除所有本地配置与缓存
 
-## 问题
+## 常见问题
 
-**为什么有的歌提示没有可播放的音源？**  
-未登录、无相应会员、或平台无音乐版权时，接口不会返回播放地址
-请登录对应账号，或改听本地文件。本项目不会绕过这一限制，播放需对应平台会员
-
-**高音质没生效？**  
-确认已登录、账号权益足够，并且当前源的音质偏好档位匹配（网易云与 QQ 音乐是两套设置）
-接口会按档位向下回退，不会解锁会员曲库
-
-**扫码遇到问题？**  
-二维码可能过期，网络环境 / 系统代理可能导致登录接口失败
-
-**只能扫码登录吗？**<br>
-是的，安卓请自行截图扫码
-
-**本地歌没有封面或歌词？**  
-封面优先读取内嵌图；歌词优先读取内嵌，其次同目录 `.lrc`
-
-**会扫描整个磁盘吗？**  
-不会 只扫描明确添加的文件夹
-
-**「从曲库移除」会删我的文件吗？**  
-不会，默认只把它从曲库中移除，直到下次重新导入该文件夹，它才会重新出现，只有勾选「删除本地」才是真正删除文件（连同同名 `.lrc`）
+- **为什么有的歌提示没有可播放的音源？**  
+  未登录、无相应会员、或平台无音乐版权时，接口不会返回播放地址；请登录对应账号，或改听本地文件；本项目不会绕过这一限制，播放需对应平台会员
+- **高音质没生效？**  
+  请确认已登录、账号权益足够，并且当前音源的音质偏好档位匹配（网易云与 QQ 音乐是两套设置）；接口会按档位向下回退，不会解锁会员曲库
+- **扫码遇到问题 / 只能扫码登录吗？**  
+  只能扫码登录（移动端可先截图再扫码）；如二维码过期或无法获取，请检查网络环境或系统代理设置
+- **本地歌曲没有封面或歌词？**  
+  封面优先读取内嵌图；歌词优先读取内嵌歌词，其次读取同目录同名 `.lrc`
+- **「从曲库移除」会删我的文件吗？**  
+  不会；移除单曲默认只把它从曲库隐藏（重新导入该文件夹会再次出现）；只有勾选「删除本地」才会真正删除文件及同名 `.lrc`
+- **觉得界面掉帧、卡顿或耗电/发热较高怎么办？**  
+  可在「设置」中调整材质与动效选项：将实时毛玻璃切换为非实时模糊或纯色、背景动态改为静态或纯色，并调低动效档位或开启「减少动效」
+- **重装或换设备时怎么迁移设置？**  
+  可在设置中使用「导出 / 导入」功能迁移界面、音质、播放等偏好设置；本地曲库文件夹与在线账号需在新设备重新导入或扫码登录
+- **iOS 怎么导入本地歌曲？**  
+  通过系统「文件」App 将音乐文件放入 `我的 iPhone / iPad → 泠音乐 → Music` 文件夹（或在应用内选择目录）后，刷新曲库即可
 
 ## 反馈
 
-问题与建议请开 [Issue](https://github.com/WanFengnie/LingMusic/issues)。请勿提交破解、解灰或绕过平台鉴权的内容。
+问题与建议请开 [Issue](https://github.com/WanFengnie/LingMusic/issues)；请勿提交破解、解灰或绕过平台鉴权的内容
 
 ## 赞助
 
@@ -252,7 +265,6 @@
 
 本项目以学习、研究技术可行性为目的发布。以下条款约束泠音乐程序本体的使用。随包分发的第三方库（NAudio、TagLibSharp 等）仍按各自原许可证执行，本协议不能覆盖那些许可证。
 
----
 
 词语约定：本协议中的「本项目」指泠音乐（Ling Music）；「使用者」指使用本项目的个人；<br>「官方音乐平台」指网易云音乐、QQ 音乐等；「版权数据」指包括但不限于音频、歌词、图像、歌单名、艺人名等他人拥有版权的数据。
 
