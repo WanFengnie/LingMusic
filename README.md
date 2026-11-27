@@ -1,7 +1,8 @@
 <div align="center">
   <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/assets/icon.png?v=2" width="112" alt="泠音乐 Ling Music" />
 
-  <h1>泠音乐 · Ling Music</h1>
+  <h1>泠音乐<br>Ling Music </h1>
+
 
   <p>纯原生渲染的现代跨平台音乐播放器</p>
   <p><code>Windows</code> · <code>Android</code> · <code>macOS</code> · <code>iOS</code></p>
@@ -24,7 +25,7 @@
 
 ## 界面预览
 
-> 截图更新中，以下为新版预览排版骨架
+> 🚧施工中
 
 ### 桌面端（Windows / macOS）
 
