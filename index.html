@@ -573,6 +573,8 @@ try {
   .compare-card {
     padding: 20px;
     margin-bottom: 20px;
+    min-width: 0;
+    max-width: 100%;
   }
 
   .deck-header {
@@ -582,6 +584,8 @@ try {
     justify-content: space-between;
     gap: 12px;
     margin-bottom: 14px;
+    min-width: 0;
+    max-width: 100%;
   }
 
   .deck-header2 {
@@ -590,6 +594,11 @@ try {
     align-items: flex-start;
     gap: 12px;
     margin-bottom: 14px;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .deck-header2 .deck-title {
+    padding-left: 4px;
   }
   .deck-title h3 {
     margin: 0;
@@ -604,15 +613,22 @@ try {
   }
 
   .tab-strip {
-    display: inline-flex;
-    flex-wrap: wrap;
+    display: flex;
+    width: fit-content;
     max-width: 100%;
+    min-width: 0;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
     gap: 4px;
     padding: 4px;
     border-radius: var(--radius-pill);
     background: var(--pill-bg);
     border: 1px solid var(--rule);
   }
+
+  .tab-strip::-webkit-scrollbar { display: none; }
 
   .tab-btn {
     border: 0;
@@ -624,6 +640,8 @@ try {
     padding: 6px 13px;
     border-radius: var(--radius-pill);
     cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
     transition: background-color 0.18s ease, color 0.18s ease;
   }
 
@@ -751,6 +769,8 @@ try {
     display: flex;
     flex-direction: column;
     gap: 12px;
+    min-width: 0;
+    max-width: 100%;
   }
 
   .deck-card.wide {
