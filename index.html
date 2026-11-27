@@ -1321,6 +1321,35 @@ try {
     font-weight: 600;
   }
 
+  .changelog-box {
+    margin-top: 14px;
+  }
+
+  .changelog-cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .changelog-group h4 {
+    margin: 0 0 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .changelog-group ul {
+    margin: 0;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  @media (max-width: 720px) {
+    .changelog-cols { grid-template-columns: 1fr; }
+  }
+
   /* Sponsor */
   .sponsor-card {
     padding: 28px;
@@ -1803,7 +1832,7 @@ try {
 
       <article class="card bento-card">
         <span class="bento-tag">Privacy</span>
-        <h3>数据本地化与零遥测</h3>
+        <h3>数据隐私</h3>
         <p>配置、曲库索引与封面缓存全本地存储（不上传任何外部服务）；仅扫描选定目录，不执行全盘遍历；Windows 凭据采用 DPAPI 加密，零遥测、零广告、零行为追踪；支持设置导出迁移</p>
       </article>
     </div>
@@ -1821,47 +1850,67 @@ try {
     </div>
 
     <div class="dl-grid">
-      <article class="card dl-card" data-channel="windows-x64" data-asset="LingMusic-v{ver}.zip">
+      <article class="card dl-card" data-channel="windows-x64" data-ver="2.6.0" data-asset="LingMusic-v{ver}.zip">
         <div>
           <h3>Windows</h3>
           <div class="dl-arch">x64</div>
           <p class="dl-req">Windows 10 及以上</p>
+          <div class="dl-meta">
+            <span>大小：59.0 MB</span>
+            <button type="button" class="dl-hash" data-hash="09cb3ba31f51638295b13c6f8398ceef9e813f9862c1e8cfcbf1832777736156" title="点击复制完整 SHA-256">SHA-256: 09cb3ba3…</button>
+          </div>
         </div>
         <a class="dl-btn" href="https://github.com/WanFengnie/LingMusic/releases/latest" rel="noopener">下载最新版</a>
       </article>
 
-      <article class="card dl-card" data-channel="windows-arm64" data-asset="LingMusic-v{ver}-win-arm64.zip">
+      <article class="card dl-card" data-channel="windows-arm64" data-ver="2.6.0" data-asset="LingMusic-v{ver}-win-arm64.zip">
         <div>
           <h3>Windows</h3>
           <div class="dl-arch">ARM64</div>
           <p class="dl-req">Windows 10 及以上</p>
+          <div class="dl-meta">
+            <span>大小：57.0 MB</span>
+            <button type="button" class="dl-hash" data-hash="f0e5a9070586c3e74136f2dc949d783ce4d4c6e49b4b1aabb2159c0aee2b7745" title="点击复制完整 SHA-256">SHA-256: f0e5a907…</button>
+          </div>
         </div>
         <a class="dl-btn" href="https://github.com/WanFengnie/LingMusic/releases/latest" rel="noopener">下载最新版</a>
       </article>
 
-      <article class="card dl-card" data-channel="android" data-asset="LingMusic-v{ver}.apk">
+      <article class="card dl-card" data-channel="android" data-ver="2.6.0" data-asset="LingMusic-v{ver}.apk">
         <div>
           <h3>Android</h3>
           <div class="dl-arch">ARM64</div>
           <p class="dl-req">Android 8.0 (API 26) 及以上</p>
+          <div class="dl-meta">
+            <span>大小：48.0 MB</span>
+            <button type="button" class="dl-hash" data-hash="efee38107a87741de5f5e2ac852d3ab3092ea12077fc941e532c560c349613bc" title="点击复制完整 SHA-256">SHA-256: efee3810…</button>
+          </div>
         </div>
         <a class="dl-btn" href="https://github.com/WanFengnie/LingMusic/releases/latest" rel="noopener">下载最新版</a>
       </article>
 
-      <article class="card dl-card" data-channel="macos-arm64" data-asset="LingMusic-v{ver}-mac-arm64.dmg">
+      <article class="card dl-card" data-channel="macos-arm64" data-ver="2.6.0" data-asset="LingMusic-v{ver}-mac-arm64.dmg">
         <div>
           <h3>macOS</h3>
-          <div class="dl-arch">Apple Silicon</div>
-          <p class="dl-req">macOS 14.0+<br>不支持 Intel Mac</p>
+          <div class="dl-arch">仅 Apple Silicon</div>
+          <p class="dl-req">macOS 14.0+</p>
+          <div class="dl-meta">
+            <span>大小：67.1 MB</span>
+            <button type="button" class="dl-hash" data-hash="c285ca4a7a4e80d18117b4c9e2980f185e6731e28a4b244c14f670878f27ed88" title="点击复制完整 SHA-256">SHA-256: c285ca4a…</button>
+          </div>
         </div>
         <a class="dl-btn" href="https://github.com/WanFengnie/LingMusic/releases/latest" rel="noopener">下载最新版</a>
       </article>
 
-      <article class="card dl-card" data-channel="ios" data-asset="LingMusic-v{ver}.ipa">
+      <article class="card dl-card" data-channel="ios" data-ver="2.6.0" data-asset="LingMusic-v{ver}.ipa">
         <div>
           <h3>iOS</h3>
           <div class="dl-arch">ARM64</div>
           <p class="dl-req">iOS 15.0 及以上</p>
+          <div class="dl-meta">
+            <span>大小：47.4 MB</span>
+            <button type="button" class="dl-hash" data-hash="e7365c7a2cdc33b8a53f746083c6da2d19cb4a65ae324138ae5c80dd099e9016" title="点击复制完整 SHA-256">SHA-256: e7365c7a…</button>
+          </div>
         </div>
         <a class="dl-btn" href="https://github.com/WanFengnie/LingMusic/releases/latest" rel="noopener">下载最新版</a>
       </article>
@@ -1871,28 +1920,55 @@ try {
       <details class="note-box">
         <summary>Windows 首次运行提示</summary>
         <div class="note-body">
-          未购买商业代码签名证书，首次启动可能触发 SmartScreen 提示。下载 zip 后右键压缩包「属性 → 勾选解除锁定 → 确定」再解压即可，或在弹窗点「更多信息 → 仍要运行」。
+          未购买商业代码签名证书，首次启动可能触发 SmartScreen 提示；请自行放行，具体步骤参见：https://github.com/WanFengnie/LingMusic
         </div>
       </details>
 
       <details class="note-box">
         <summary>macOS 首次打开提示</summary>
         <div class="note-body">
-          项目未加入苹果开发者计划、未经苹果公证，首次打开会被系统拦截（或提示“已损坏无法打开”）;自行放行具体步骤参见 https://github.com/WanFengnie/LingMusic
+          项目未加入苹果开发者计划、未经苹果公证，首次打开会被系统拦截（或提示“已损坏无法打开”）,请自行放行，具体步骤参见：https://github.com/WanFengnie/LingMusic
         </div>
       </details>
 
       <details class="note-box">
         <summary>iOS 侧载安装说明</summary>
         <div class="note-body">
-          未上架 App Store，需使用侧载/自签工具安装 <code>.ipa</code>；安装后在系统「设置 → 通用 → VPN 与设备管理」信任证书并按需开启「开发者模式」。
+          未上架 App Store，需使用侧载/自签工具安装 <code>.ipa</code>；安装后在系统「设置 → 通用 → VPN 与设备管理」信任证书并按需开启「开发者模式」
         </div>
       </details>
     </div>
 
+    <details class="note-box changelog-box">
+      <summary>v2.6.0 更新日志</summary>
+      <div class="note-body changelog-cols">
+        <div class="changelog-group">
+          <h4>新增功能</h4>
+          <ul>
+            <li>支持封面取色 / 深色 / 浅色 / 跟随系统切换，适配窗口标题栏、移动端状态栏及系统托盘菜单</li>
+            <li>强调色独立新增黑白选项（随深浅色自动反转）</li>
+            <li>设置新增毛玻璃模糊度与透明度调节</li>
+            <li>移动端舞台模式新增歌词左 / 中 / 右对齐设置</li>
+            <li>重做播放页与歌单打开关闭动画</li>
+            <li>新增封面样式切换过渡动画与设置滑动条触控适配</li>
+          </ul>
+        </div>
+        <div class="changelog-group">
+          <h4>优化与修复</h4>
+          <ul>
+            <li>缓解冷启动首次进入播放页的加载卡顿，整体性能优化</li>
+            <li>优化 OOBE 引导页、iOS 触摸跟手性、玻璃采样稳定性与多处过渡动效</li>
+            <li>修复 iOS 默认文件夹为空导致无法正确显示的问题</li>
+            <li>修复 macOS 后台留存导致的多个异常</li>
+            <li>修复长歌词无法正常换行与移动端播放队列手势/显示问题</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
     <p class="dl-platform-note">
       <strong>平台规划与边界：</strong>未来计划支持 <strong>Linux</strong> 与 <strong>Android TV</strong> 端。<br>
-      <strong>校验与网络提示：</strong>下载直链托管于 GitHub Releases，若国内下载较慢建议开启代理；另外可以前往「发布页」获取 下载后可在 Releases 页面核对安装包校验信息（SHA-256）
+      <strong>校验与网络提示：</strong>下载直链托管于 GitHub Releases，若国内下载较慢建议开启代理，另外可以前往「发布页」获取
     </p>
   </section>
 
@@ -1920,7 +1996,7 @@ try {
   </div>
   <div class="wrap foot-legal">
     本软件为闭源免费软件，著作权归 <a href="https://github.com/WanFengnie" rel="noopener">WanFengnie（镜花水月）</a> 所有，严禁未经许可的商业分发、二次打包或牟利<br>致谢第三方开源组件：<a href="https://github.com/AvaloniaUI/Avalonia" rel="noopener">Avalonia UI</a>（MIT）、<a href="https://github.com/naudio/NAudio" rel="noopener">NAudio</a>（MIT）、<a href="https://github.com/mono/taglib-sharp" rel="noopener">TagLibSharp</a>（LGPL-2.1）、<a href="https://github.com/taku910/mecab/tree/master/mecab-ipadic" rel="noopener">mecab-ipadic</a>（NAIST / ICOT）、<a href="https://github.com/mono/SkiaSharp" rel="noopener">SkiaSharp / HarfBuzzSharp</a>（MIT）、ANGLE（BSD-3-Clause）、AndroidX（Apache-2.0）及 .NET 运行时等，随包组件按各自原许可证执行，详见
-    <a href="https://github.com/WanFengnie/LingMusic/blob/main/THIRD-PARTY-NOTICES.md" rel="noopener">THIRD-PARTY-NOTICES.md</a><br>本软件按现状提供，完整协议与免责边界见
+    <a href="https://github.com/WanFengnie/LingMusic/blob/main/THIRD-PARTY-NOTICES.md" rel="noopener">THIRD-PARTY-NOTICES.md</a>本软件按现状提供，完整协议与免责边界见
     <a href="https://github.com/WanFengnie/LingMusic#%E9%A1%B9%E7%9B%AE%E5%8D%8F%E8%AE%AE" rel="noopener">项目协议</a>
   </div>
 </footer>
@@ -2344,6 +2420,38 @@ try {
     }
   });
 
+  function copyHashButton(btn, hash) {
+    if (!btn || !hash) return;
+    var shortLabel = 'SHA-256: ' + hash.slice(0, 8) + '…';
+    btn.textContent = shortLabel;
+    btn.title = '点击复制完整 SHA-256 (' + hash + ')';
+    btn.onclick = function () {
+      function markCopied() {
+        btn.textContent = '已复制 SHA-256';
+        setTimeout(function () { btn.textContent = shortLabel; }, 1600);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(hash).then(markCopied).catch(function () {});
+        return;
+      }
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = hash;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        markCopied();
+      } catch (e) {}
+    };
+  }
+
+  document.querySelectorAll('.dl-hash[data-hash]').forEach(function (btn) {
+    copyHashButton(btn, btn.getAttribute('data-hash'));
+  });
+
   // Load latest.json manifest
   fetch('latest.json', { cache: 'no-cache' })
     .then(function (res) {
@@ -2367,32 +2475,29 @@ try {
         } else if (btn && ch.url) {
           btn.href = ch.url;
         }
-        if ((ch.size || ch.sha256) && !card.querySelector('.dl-meta')) {
-          var meta = document.createElement('div');
-          meta.className = 'dl-meta';
+        var staticVer = card.getAttribute('data-ver');
+        var existingMeta = card.querySelector('.dl-meta');
+        if (ch.size || ch.sha256) {
+          if (!existingMeta) {
+            existingMeta = document.createElement('div');
+            existingMeta.className = 'dl-meta';
+            if (card.firstElementChild) card.firstElementChild.appendChild(existingMeta);
+          }
+          existingMeta.innerHTML = '';
           if (ch.size) {
             var sz = document.createElement('span');
             sz.textContent = '大小：' + ch.size;
-            meta.appendChild(sz);
+            existingMeta.appendChild(sz);
           }
           if (ch.sha256) {
             var hashBtn = document.createElement('button');
             hashBtn.type = 'button';
             hashBtn.className = 'dl-hash';
-            hashBtn.title = '点击复制 SHA-256';
-            hashBtn.textContent = 'SHA-256: ' + ch.sha256;
-            hashBtn.addEventListener('click', function () {
-              if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(ch.sha256).then(function () {
-                  hashBtn.textContent = '已复制 SHA-256';
-                  setTimeout(function () { hashBtn.textContent = 'SHA-256: ' + ch.sha256; }, 1600);
-                }).catch(function () {});
-              }
-            });
-            meta.appendChild(hashBtn);
+            copyHashButton(hashBtn, ch.sha256);
+            existingMeta.appendChild(hashBtn);
           }
-          var infoBox = card.firstElementChild;
-          if (infoBox) infoBox.appendChild(meta);
+        } else if (existingMeta && ch.version && staticVer && ch.version !== staticVer) {
+          existingMeta.remove();
         }
       });
       if (firstVer) {
