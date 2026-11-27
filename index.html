@@ -2632,24 +2632,19 @@ try {
     }
   }
 
-  function loadReleaseNotes(ver) {
-    var cacheKey = 'ling-release-' + (ver || 'latest');
-    try {
-      var cached = sessionStorage.getItem(cacheKey);
-      if (cached) {
-        var parsed = JSON.parse(cached);
-        if (parsed && parsed.body) {
-          renderReleaseChangelog(parsed.tag_name, parsed.body);
-          applyReleaseAssets((parsed.tag_name || '').replace(/^v/, '') || ver, parsed.assets);
-          showNetworkFallback();
-          return;
-        }
-      }
-    } catch (e) {}
+  function applyReleaseData(rel, ver) {
+    if (!rel) return false;
+    var relVer = (rel.tag_name || '').replace(/^v/, '') || ver;
+    renderReleaseChangelog(rel.tag_name, rel.body);
+    applyReleaseAssets(relVer, rel.assets);
+    return true;
+  }
+
+  function loadReleaseFromGitHub(ver, cacheKey) {
     var apiUrl = ver
       ? 'https://api.github.com/repos/WanFengnie/LingMusic/releases/tags/v' + encodeURIComponent(ver)
       : 'https://api.github.com/repos/WanFengnie/LingMusic/releases/latest';
-    fetch(apiUrl, { headers: { Accept: 'application/vnd.github+json' } })
+    return fetch(apiUrl, { headers: { Accept: 'application/vnd.github+json' } })
       .then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
         return res.json();
@@ -2665,12 +2660,43 @@ try {
             })
           }));
         } catch (e) {}
-        renderReleaseChangelog(rel.tag_name, rel.body);
-        applyReleaseAssets((rel.tag_name || '').replace(/^v/, '') || ver, rel.assets);
+        applyReleaseData(rel, ver);
         showNetworkFallback();
+      });
+  }
+
+  function loadReleaseNotes(ver) {
+    var cacheKey = 'ling-release-' + (ver || 'latest');
+    try {
+      var cached = sessionStorage.getItem(cacheKey);
+      if (cached) {
+        var parsed = JSON.parse(cached);
+        if (parsed && parsed.body) {
+          applyReleaseData(parsed, ver);
+          showNetworkFallback();
+          return;
+        }
+      }
+    } catch (e) {}
+
+    fetch('release.json', { cache: 'no-cache' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (localRel) {
+        var localVer = (localRel && localRel.tag_name || '').replace(/^v/, '');
+        if (localRel && (!ver || localVer === ver)) {
+          applyReleaseData(localRel, ver);
+          showNetworkFallback();
+          return;
+        }
+        return loadReleaseFromGitHub(ver, cacheKey);
       })
       .catch(function () {
-        showNetworkFallback();
+        loadReleaseFromGitHub(ver, cacheKey).catch(function () {
+          showNetworkFallback();
+        });
       });
   }
 
