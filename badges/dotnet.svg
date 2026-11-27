@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="86" height="28" viewBox="0 0 86 28" role="img" aria-label=".NET 10">
+  <title>.NET 10</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#623ce6"/>
+      <stop offset="100%" stop-color="#512BD4"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="85" height="27" rx="7" fill="url(#bg)" stroke="#ffffff" stroke-opacity="0.2" stroke-width="1"/>
+  <g transform="translate(10, 7)" fill="#ffffff">
+    <path d="M7 1.2L8.4 5.6L12.8 7L8.4 8.4L7 12.8L5.6 8.4L1.2 7L5.6 5.6Z"/>
+  </g>
+  <text x="30" y="18.2" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="0.1px" text-rendering="geometricPrecision">.NET 10</text>
+</svg>

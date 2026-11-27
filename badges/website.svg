@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="148" height="28" viewBox="0 0 148 28" role="img" aria-label="Website: lingmusic.cruxs.net">
+  <title>lingmusic.cruxs.net</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#27272a"/>
+      <stop offset="100%" stop-color="#18181b"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="147" height="27" rx="7" fill="url(#bg)" stroke="#3f3f46" stroke-width="1"/>
+  <g transform="translate(10, 7)" fill="none" stroke="#ffffff" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="7" cy="7" r="5.5"/>
+    <ellipse cx="7" cy="7" rx="2.4" ry="5.5"/>
+    <line x1="1.6" y1="7" x2="12.4" y2="7"/>
+  </g>
+  <text x="30" y="18.2" fill="#fafafa" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="0.1px" text-rendering="geometricPrecision">lingmusic.cruxs.net</text>
+</svg>
