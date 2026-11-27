@@ -1839,11 +1839,23 @@ try {
     </div>
   </div>
   <div class="wrap foot-legal">
-    本软件为闭源免费软件，著作权归 WanFengnie 所有，严禁未经许可的商业分发、二次打包或牟利 随包分发的第三方开源组件（Avalonia UI、NAudio、TagLibSharp 等）按各自许可证（MIT / LGPL-2.1）执行，详见
+    本软件为闭源免费软件，著作权归 WanFengnie 所有，严禁未经许可的商业分发、二次打包或牟利。致谢第三方开源组件：<a href="https://github.com/AvaloniaUI/Avalonia" rel="noopener">Avalonia UI</a>（MIT）、<a href="https://github.com/naudio/NAudio" rel="noopener">NAudio</a>（MIT）、<a href="https://github.com/mono/taglib-sharp" rel="noopener">TagLibSharp</a>（LGPL-2.1），随包组件按各自原许可证执行，详见
     <a href="https://github.com/WanFengnie/LingMusic/blob/main/THIRD-PARTY-NOTICES.md" rel="noopener">THIRD-PARTY-NOTICES.md</a>；本软件按现状提供，完整协议与免责边界见
-    <a href="https://github.com/WanFengnie/LingMusic#%E9%A1%B9%E7%9B%AE%E5%8D%8F%E8%AE%AE" rel="noopener">项目协议</a>
+    <a href="https://github.com/WanFengnie/LingMusic#%E9%A1%B9%E7%9B%AE%E5%8D%8F%E8%AE%AE" rel="noopener">项目协议</a>。
   </div>
 </footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="截图放大预览">
+  <button class="lightbox-close" id="lightboxClose" type="button" aria-label="关闭预览">&times;</button>
+  <div class="lightbox-inner">
+    <img class="lightbox-img" id="lightboxImg" src="" alt="">
+    <div class="lightbox-bar">
+      <button class="lightbox-btn" id="lightboxPrev" type="button">上一张</button>
+      <span id="lightboxCaption"></span>
+      <button class="lightbox-btn" id="lightboxNext" type="button">下一张</button>
+    </div>
+  </div>
+</div>
 
 <script>
 (function () {
@@ -2100,6 +2112,155 @@ try {
     }
   }, { once: true });
 
+  // Smart Download Highlight (OS / Arch detection)
+  function applyRecommendedChannel(channel, label) {
+    if (!channel) return;
+    var heroBtn = document.getElementById('heroDownloadBtn');
+    if (heroBtn && label) {
+      heroBtn.textContent = '下载 ' + label + ' 版';
+    }
+    document.querySelectorAll('.dl-card[data-channel]').forEach(function (card) {
+      var isMatch = card.getAttribute('data-channel') === channel;
+      card.classList.toggle('is-recommended', isMatch);
+      var existing = card.querySelector('.dl-badge');
+      if (isMatch && !existing) {
+        var badge = document.createElement('span');
+        badge.className = 'dl-badge';
+        badge.textContent = '当前设备';
+        card.appendChild(badge);
+      } else if (!isMatch && existing) {
+        existing.remove();
+      }
+    });
+  }
+
+  (function detectPlatform() {
+    var ua = navigator.userAgent || '';
+    var platform = navigator.platform || '';
+    if (/Android/i.test(ua)) {
+      applyRecommendedChannel('android', 'Android');
+      return;
+    }
+    if (/iPhone|iPad|iPod/i.test(ua) || (/Mac/i.test(platform) && navigator.maxTouchPoints > 1)) {
+      applyRecommendedChannel('ios', 'iOS');
+      return;
+    }
+    if (/Mac/i.test(platform) || /Macintosh/i.test(ua)) {
+      applyRecommendedChannel('macos-arm64', 'macOS');
+      return;
+    }
+    if (/Win/i.test(platform) || /Windows/i.test(ua)) {
+      var isArm = /ARM64|WOA/i.test(ua);
+      applyRecommendedChannel(isArm ? 'windows-arm64' : 'windows-x64', 'Windows');
+      if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+        navigator.userAgentData.getHighEntropyValues(['architecture']).then(function (hints) {
+          if (hints && hints.architecture === 'arm') {
+            applyRecommendedChannel('windows-arm64', 'Windows');
+          }
+        }).catch(function () {});
+      }
+    }
+  })();
+
+  // Lightbox Preview
+  var lightbox = document.getElementById('lightbox');
+  var lightboxImg = document.getElementById('lightboxImg');
+  var lightboxCaption = document.getElementById('lightboxCaption');
+  var lightboxPrev = document.getElementById('lightboxPrev');
+  var lightboxNext = document.getElementById('lightboxNext');
+  var lightboxClose = document.getElementById('lightboxClose');
+  var lbItems = [];
+  var lbIndex = 0;
+
+  function renderLightbox() {
+    if (!lbItems.length || !lightboxImg) return;
+    var item = lbItems[lbIndex];
+    lightboxImg.src = item.src;
+    lightboxImg.alt = item.label || '';
+    if (lightboxCaption) {
+      lightboxCaption.textContent = (item.label || '') + (lbItems.length > 1 ? ' (' + (lbIndex + 1) + '/' + lbItems.length + ')' : '');
+    }
+    var showNav = lbItems.length > 1;
+    if (lightboxPrev) lightboxPrev.style.display = showNav ? '' : 'none';
+    if (lightboxNext) lightboxNext.style.display = showNav ? '' : 'none';
+  }
+
+  function openLightbox(items, startIndex) {
+    if (!lightbox || !items || !items.length) return;
+    lbItems = items;
+    lbIndex = Math.max(0, Math.min(items.length - 1, startIndex || 0));
+    renderLightbox();
+    lightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    if (!lightbox) return;
+    lightbox.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('.deck-shot img').forEach(function (img) {
+    img.addEventListener('click', function () {
+      var card = img.closest('.deck-card');
+      var strip = card ? card.querySelector('.tab-strip[data-deck]') : null;
+      var cardTitle = card && card.querySelector('h3') ? card.querySelector('h3').textContent : '';
+      var items = [];
+      var activeIdx = 0;
+      if (strip) {
+        strip.querySelectorAll('.tab-btn[data-src]').forEach(function (btn) {
+          if (btn.classList.contains('active')) activeIdx = items.length;
+          items.push({ src: btn.getAttribute('data-src'), label: cardTitle + ' · ' + btn.textContent });
+        });
+      }
+      if (!items.length) items.push({ src: img.currentSrc || img.src, label: img.alt || cardTitle });
+      openLightbox(items, activeIdx);
+    });
+  });
+
+  var compareZoomBtn = document.getElementById('compareZoomBtn');
+  if (compareZoomBtn) {
+    compareZoomBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      openLightbox([
+        { src: beforeImg.currentSrc || beforeImg.src, label: leftLabel.textContent },
+        { src: afterImg.currentSrc || afterImg.src, label: rightLabel.textContent }
+      ], 0);
+    });
+  }
+
+  if (lightboxPrev) {
+    lightboxPrev.addEventListener('click', function () {
+      if (!lbItems.length) return;
+      lbIndex = (lbIndex - 1 + lbItems.length) % lbItems.length;
+      renderLightbox();
+    });
+  }
+  if (lightboxNext) {
+    lightboxNext.addEventListener('click', function () {
+      if (!lbItems.length) return;
+      lbIndex = (lbIndex + 1) % lbItems.length;
+      renderLightbox();
+    });
+  }
+  if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+  if (lightbox) {
+    lightbox.addEventListener('click', function (e) {
+      if (e.target === lightbox) closeLightbox();
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (!lightbox || !lightbox.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLightbox();
+    else if (e.key === 'ArrowLeft' && lbItems.length > 1) {
+      lbIndex = (lbIndex - 1 + lbItems.length) % lbItems.length;
+      renderLightbox();
+    } else if (e.key === 'ArrowRight' && lbItems.length > 1) {
+      lbIndex = (lbIndex + 1) % lbItems.length;
+      renderLightbox();
+    }
+  });
+
   // Load latest.json manifest
   fetch('latest.json', { cache: 'no-cache' })
     .then(function (res) {
@@ -2122,6 +2283,33 @@ try {
           btn.textContent = '下载 v' + ch.version;
         } else if (btn && ch.url) {
           btn.href = ch.url;
+        }
+        if ((ch.size || ch.sha256) && !card.querySelector('.dl-meta')) {
+          var meta = document.createElement('div');
+          meta.className = 'dl-meta';
+          if (ch.size) {
+            var sz = document.createElement('span');
+            sz.textContent = '大小：' + ch.size;
+            meta.appendChild(sz);
+          }
+          if (ch.sha256) {
+            var hashBtn = document.createElement('button');
+            hashBtn.type = 'button';
+            hashBtn.className = 'dl-hash';
+            hashBtn.title = '点击复制 SHA-256';
+            hashBtn.textContent = 'SHA-256: ' + ch.sha256;
+            hashBtn.addEventListener('click', function () {
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(ch.sha256).then(function () {
+                  hashBtn.textContent = '已复制 SHA-256';
+                  setTimeout(function () { hashBtn.textContent = 'SHA-256: ' + ch.sha256; }, 1600);
+                }).catch(function () {});
+              }
+            });
+            meta.appendChild(hashBtn);
+          }
+          var infoBox = card.firstElementChild;
+          if (infoBox) infoBox.appendChild(meta);
         }
       });
       if (firstVer) {
