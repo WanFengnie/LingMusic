@@ -782,18 +782,18 @@ try {
 
   .stage-more-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
   }
 
   .stage-item {
-    padding: 14px 16px;
-    border-radius: var(--radius-md);
-    background: var(--pill-bg);
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    background: var(--glass-bg);
     border: 1px solid var(--rule);
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 4px;
   }
 
   .stage-item-head {
@@ -804,23 +804,45 @@ try {
   }
 
   .stage-item-name {
-    font-size: 14.5px;
+    font-size: 14px;
     font-weight: 600;
     color: var(--ink);
   }
 
   .stage-item-en {
-    font-size: 11.5px;
+    font-size: 11px;
     font-family: var(--mono);
     color: var(--muted);
   }
 
   .stage-item-desc {
     margin: 0;
-    font-size: 13px;
-    line-height: 1.55;
+    font-size: 12.5px;
+    line-height: 1.5;
     color: var(--muted);
   }
+
+  .deck-more {
+    position: absolute;
+    inset: 0;
+    padding: 16px;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    overflow-y: auto;
+    background: var(--skeleton-bg);
+  }
+
+  .deck-more-note {
+    margin: 0;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .deck-shot.is-more .deck-more { display: flex; }
+  .deck-shot.is-more img,
+  .deck-shot.is-more .shot-loader { display: none; }
 
   .deck-shot {
     position: relative;
@@ -1263,7 +1285,6 @@ try {
   @media (max-width: 980px) {
     .dl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .stage-more-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .mobile-preview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .mobile-preview-grid .tablet-span { grid-column: 1 / -1; }
     .dl-notes { grid-template-columns: 1fr; }
@@ -1278,6 +1299,8 @@ try {
     .stage-more-grid,
     .bento,
     .dl-grid { grid-template-columns: minmax(0, 1fr); }
+    .deck-shot.is-more { aspect-ratio: auto; }
+    .deck-shot.is-more .deck-more { position: static; padding: 14px; }
     .hero { padding-top: calc(var(--nav-h) + env(safe-area-inset-top) + 42px); }
     .compare-card,
     .deck-card { padding: 14px; min-width: 0; max-width: 100%; }
@@ -1442,10 +1465,44 @@ try {
             <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v26-stage-neon.webp">舞台·霓虹</button>
             <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v26-stage-typewriter.webp">舞台·打字机</button>
             <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v26-stage-scatter.webp">舞台·星散</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-panel="more">其他</button>
           </div>
         </div>
         <div class="deck-shot">
           <img id="deck-stage" src="img/v26-main-canvas-list.webp" alt="画布与仅歌词舞台切换" loading="lazy">
+          <div class="deck-more" aria-label="其余歌词舞台样式">
+            <p class="deck-more-note">仅歌词模式还提供以下 4 种舞台动效（暂未放图）：</p>
+            <div class="stage-more-grid">
+              <div class="stage-item">
+                <div class="stage-item-head">
+                  <span class="stage-item-name">弹跳</span>
+                  <span class="stage-item-en">Pop</span>
+                </div>
+                <p class="stage-item-desc">随人声逐字弹性跃出</p>
+              </div>
+              <div class="stage-item">
+                <div class="stage-item-head">
+                  <span class="stage-item-name">升腾</span>
+                  <span class="stage-item-en">Rise</span>
+                </div>
+                <p class="stage-item-desc">逐字自下而上由虚到实浮现</p>
+              </div>
+              <div class="stage-item">
+                <div class="stage-item-head">
+                  <span class="stage-item-name">律动</span>
+                  <span class="stage-item-en">Wave</span>
+                </div>
+                <p class="stage-item-desc">字形随音频能量实时起伏</p>
+              </div>
+              <div class="stage-item">
+                <div class="stage-item-head">
+                  <span class="stage-item-name">聚焦</span>
+                  <span class="stage-item-en">Focus</span>
+                </div>
+                <p class="stage-item-desc">电影片名式，字距由宽收紧、由虚到实</p>
+              </div>
+            </div>
+          </div>
         </div>
       </article>
 
@@ -1465,45 +1522,6 @@ try {
         </div>
         <div class="deck-shot">
           <img id="deck-glass" src="img/v26-glass-live-default.webp" alt="玻璃材质与参数对比" loading="lazy">
-        </div>
-      </article>
-
-      <article class="card deck-card wide">
-        <div class="deck-header" style="margin-bottom:0">
-          <div class="deck-title">
-            <h3>其余歌词舞台样式</h3>
-          </div>
-          <span class="preview-tag">仅歌词模式 · 纯样式列表</span>
-        </div>
-        <div class="stage-more-grid">
-          <div class="stage-item">
-            <div class="stage-item-head">
-              <span class="stage-item-name">弹跳</span>
-              <span class="stage-item-en">Pop</span>
-            </div>
-            <p class="stage-item-desc">随人声逐字弹性跃出</p>
-          </div>
-          <div class="stage-item">
-            <div class="stage-item-head">
-              <span class="stage-item-name">升腾</span>
-              <span class="stage-item-en">Rise</span>
-            </div>
-            <p class="stage-item-desc">逐字自下而上由虚到实浮现</p>
-          </div>
-          <div class="stage-item">
-            <div class="stage-item-head">
-              <span class="stage-item-name">律动</span>
-              <span class="stage-item-en">Wave</span>
-            </div>
-            <p class="stage-item-desc">字形随音频能量实时起伏</p>
-          </div>
-          <div class="stage-item">
-            <div class="stage-item-head">
-              <span class="stage-item-name">聚焦</span>
-              <span class="stage-item-en">Focus</span>
-            </div>
-            <p class="stage-item-desc">电影片名式，字距由宽收紧、由虚到实</p>
-          </div>
         </div>
       </article>
     </div>
@@ -1920,8 +1938,15 @@ try {
     strip.querySelectorAll('.tab-btn').forEach(function (btn) {
       btn.addEventListener('click', function () {
         activateTab(strip, btn);
-        if (targetImg) {
-          loadSwapImages(shotBox, [{ img: targetImg, src: btn.getAttribute('data-src') }]);
+        if (!shotBox) return;
+        if (btn.getAttribute('data-panel') === 'more') {
+          shotBox.classList.add('is-more');
+          shotBox.classList.remove('is-loading');
+        } else {
+          shotBox.classList.remove('is-more');
+          if (targetImg) {
+            loadSwapImages(shotBox, [{ img: targetImg, src: btn.getAttribute('data-src') }]);
+          }
         }
       });
     });
