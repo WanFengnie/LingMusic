@@ -4,16 +4,15 @@
   <h1>泠音乐 · Ling Music</h1>
 
   <p>纯原生渲染的现代跨平台音乐播放器</p>
-  <p>Avalonia 原生渲染 · 无 WebView、无 Electron</p>
+  <p><code>Windows</code> · <code>Android</code> · <code>macOS</code> · <code>iOS</code></p>
 
   <p>
-    <a href="https://lingmusic.cruxs.net/"><img alt="Website" src="https://img.shields.io/badge/Website-lingmusic.cruxs.net-18181b?style=flat" /></a>
-    <a href="https://github.com/WanFengnie/LingMusic/releases"><img alt="Download" src="https://img.shields.io/github/v/release/WanFengnie/LingMusic?label=Download&style=flat&color=FC3C44" /></a>
-    <img alt=".NET 10" src="https://img.shields.io/badge/.NET-10-512BD4?style=flat&logo=dotnet&logoColor=white" />
-    <img alt="Avalonia 12.1.2" src="https://img.shields.io/badge/Avalonia-12.1.2-8b5cf6?style=flat&logo=avaloniaui&logoColor=white" />
+    <a href="https://lingmusic.cruxs.net/"><img alt="Website" height="28" src="https://raw.githubusercontent.com/WanFengnie/LingMusic/assets/badges/website.svg" /></a>
+    <a href="https://github.com/WanFengnie/LingMusic/releases"><img alt="Download" height="28" src="https://raw.githubusercontent.com/WanFengnie/LingMusic/assets/badges/download.svg" /></a>
+    <img alt=".NET 10" height="28" src="https://raw.githubusercontent.com/WanFengnie/LingMusic/assets/badges/dotnet.svg" />
+    <img alt="Avalonia 12.1.2" height="28" src="https://raw.githubusercontent.com/WanFengnie/LingMusic/assets/badges/avalonia.svg" />
   </p>
 
-  <p><code>Windows</code> · <code>Android</code> · <code>macOS</code> · <code>iOS</code></p>
 </div>
 
 <div align="center">
