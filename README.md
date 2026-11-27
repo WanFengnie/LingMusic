@@ -32,10 +32,10 @@
 <p align="center">
   <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-np-rounded.webp" width="49%" alt="播放页 · 圆角封面" />
   <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-np-vinyl.webp" width="49%" alt="播放页 · 黑胶唱片" />
-</p>
-<p align="center">
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-main-island-dark.webp" width="49%" alt="主界面 · 浮岛风格" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-main-island-cover.webp" width="49%" alt="浮岛 · 封面取色" />
   <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-main-canvas-list.webp" width="49%" alt="画布（Beta）" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-main-island-light.webp" width="49%" alt="主界面 · 浅色" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-main-island-dark.webp" width="49%" alt="主界面 · 深色" />
 </p>
 
 <details>
@@ -43,14 +43,10 @@
 
 #### 整体 UI 与背景风格
 <p align="center">
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-main-island-light.webp" width="49%" alt="浮岛 · 浅色" />
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-main-island-cover.webp" width="49%" alt="浮岛 · 封面取色" />
+
 </p>
 <p align="center">
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-main-flat-cover.webp" width="49%" alt="扁平 · 封面取色" />
   <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-compare-sand.webp" width="49%" alt="流沙背景" />
-</p>
-<p align="center">
   <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-compare-flow.webp" width="49%" alt="流光背景" />
 </p>
 
@@ -83,8 +79,8 @@
   <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-glass-liquid-default.webp" width="49%" alt="液态玻璃 · 默认" />
 </p>
 <p align="center">
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-glass-liquid-clear.webp" width="49%" alt="液态玻璃 · 强折射" />
   <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-glass-liquid-frost.webp" width="49%" alt="液态玻璃 · 磨砂" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-glass-liquid-clear.webp" width="49%" alt="液态玻璃 · 强折射" />
 </p>
 
 </details>
