@@ -463,25 +463,12 @@ try {
     gap: 14px;
   }
 
-  .hero-meta {
-    margin: 18px 0 0;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    font-size: 13px;
-    color: var(--muted);
+  .hero-tags {
+    margin-top: 22px;
   }
 
-  .ver-badge {
-    padding: 2px 9px;
-    border-radius: var(--radius-pill);
-    background: var(--pill-bg);
-    border: 1px solid var(--rule);
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--ink);
+  .hero-tags + .platform-row {
+    margin-top: 12px;
   }
 
   .btn {
@@ -1352,6 +1339,12 @@ try {
     <p class="subtitle-en">Ling Music</p>
     <p class="lead">纯原生渲染的现代跨平台本地音乐播放器</p>
 
+    <div class="platform-row hero-tags" aria-label="版本与授权信息">
+      <span class="chip" id="heroVerTag">v2.6.0</span>
+      <span class="chip">免费</span>
+      <span class="chip">无广告</span>
+    </div>
+
     <div class="platform-row" aria-label="支持平台">
       <span class="chip">Windows x64 / ARM64</span>
       <span class="chip">Android</span>
@@ -1363,14 +1356,6 @@ try {
       <a class="btn btn-primary" id="heroDownloadBtn" href="#download" data-ver="">立即下载</a>
       <a class="btn btn-ghost" href="https://github.com/WanFengnie/LingMusic" rel="noopener">GitHub 仓库</a>
     </div>
-
-    <p class="hero-meta" aria-label="版本与授权信息">
-      <span class="ver-badge" id="heroVerTag">v2.6.0</span>
-      <span aria-hidden="true">·</span>
-      <span>免费</span>
-      <span aria-hidden="true">·</span>
-      <span>无广告</span>
-    </p>
   </header>
 
   <section id="preview">
