@@ -1198,21 +1198,58 @@ try {
   }
 
   .dl-hash {
-    border: 1px solid var(--rule);
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    width: 100%;
+    border: 1px dashed var(--rule-strong);
     background: var(--pill-bg);
-    color: var(--muted);
-    border-radius: 6px;
-    padding: 3px 7px;
+    color: var(--ink);
+    border-radius: 7px;
+    padding: 4px 8px;
     font-family: var(--mono);
     font-size: 11px;
     text-align: left;
     cursor: pointer;
+    transition: border-color 0.18s ease, background-color 0.18s ease;
+  }
+
+  .dl-hash:hover {
+    border-style: solid;
+    border-color: var(--ink);
+    background: var(--glass-bg-hover);
+  }
+
+  .dl-hash-text {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
-  .dl-hash:hover { color: var(--ink); border-color: var(--rule-strong); }
+  .dl-hash-copy {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-family: var(--font);
+    font-size: 10.5px;
+    color: var(--muted);
+  }
+
+  .dl-hash-copy svg {
+    width: 11px;
+    height: 11px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .dl-hash:hover .dl-hash-copy { color: var(--ink); }
+  .dl-hash.is-copied { border-style: solid; border-color: #2E9E5B; }
+  .dl-hash.is-copied .dl-hash-copy { color: #2E9E5B; font-weight: 600; }
 
   .dl-card h3 {
     margin: 0;
@@ -1939,9 +1976,9 @@ try {
       </details>
     </div>
 
-    <details class="note-box changelog-box">
-      <summary>v2.6.0 更新日志</summary>
-      <div class="note-body changelog-cols">
+    <details class="note-box changelog-box" id="changelogBox">
+      <summary id="changelogTitle">v2.6.0 更新日志</summary>
+      <div class="note-body changelog-cols" id="changelogBody">
         <div class="changelog-group">
           <h4>新增功能</h4>
           <ul>
@@ -2423,12 +2460,20 @@ try {
   function copyHashButton(btn, hash) {
     if (!btn || !hash) return;
     var shortLabel = 'SHA-256: ' + hash.slice(0, 8) + '…';
-    btn.textContent = shortLabel;
+    var copyIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+    var okIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+    btn.innerHTML = '<span class="dl-hash-text">' + shortLabel + '</span><span class="dl-hash-copy">' + copyIcon + '<span>复制</span></span>';
     btn.title = '点击复制完整 SHA-256 (' + hash + ')';
     btn.onclick = function () {
       function markCopied() {
-        btn.textContent = '已复制 SHA-256';
-        setTimeout(function () { btn.textContent = shortLabel; }, 1600);
+        btn.classList.add('is-copied');
+        var copyEl = btn.querySelector('.dl-hash-copy');
+        if (copyEl) copyEl.innerHTML = okIcon + '<span>已复制</span>';
+        setTimeout(function () {
+          btn.classList.remove('is-copied');
+          var el = btn.querySelector('.dl-hash-copy');
+          if (el) el.innerHTML = copyIcon + '<span>复制</span>';
+        }, 1600);
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(hash).then(markCopied).catch(function () {});
@@ -2451,6 +2496,137 @@ try {
   document.querySelectorAll('.dl-hash[data-hash]').forEach(function (btn) {
     copyHashButton(btn, btn.getAttribute('data-hash'));
   });
+
+  function formatBytes(bytes) {
+    if (!bytes || bytes <= 0) return '';
+    return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+  }
+
+  function renderReleaseChangelog(tagName, body) {
+    var titleEl = document.getElementById('changelogTitle');
+    var bodyEl = document.getElementById('changelogBody');
+    if (!bodyEl || !body) return;
+    var text = String(body).replace(/\r\n/g, '\n');
+    var sectionMatch = text.match(/##\s*更新日志[\s\S]*?(?=\n##\s+|$)/);
+    var target = sectionMatch ? sectionMatch[0].replace(/^##\s*更新日志\s*/, '') : text;
+    var groups = [];
+    var current = null;
+    target.split('\n').forEach(function (raw) {
+      var line = raw.trim();
+      if (!line) return;
+      var hMatch = line.match(/^(?:\*\*([^*]+)\*\*|###\s+(.+))$/);
+      if (hMatch) {
+        current = { title: (hMatch[1] || hMatch[2]).trim(), items: [] };
+        groups.push(current);
+        return;
+      }
+      var liMatch = line.match(/^[-*]\s+(.+)$/);
+      if (liMatch) {
+        if (!current) {
+          current = { title: '更新内容', items: [] };
+          groups.push(current);
+        }
+        var clean = liMatch[1].replace(/`([^`]+)`/g, '$1').replace(/\*\*([^*]+)\*\*/g, '$1').trim();
+        if (clean) current.items.push(clean);
+      }
+    });
+    groups = groups.filter(function (g) { return g.items.length > 0; });
+    if (!groups.length) return;
+    bodyEl.innerHTML = '';
+    bodyEl.style.gridTemplateColumns = groups.length === 1 ? '1fr' : '';
+    groups.forEach(function (g) {
+      var box = document.createElement('div');
+      box.className = 'changelog-group';
+      var h4 = document.createElement('h4');
+      h4.textContent = g.title;
+      box.appendChild(h4);
+      var ul = document.createElement('ul');
+      g.items.forEach(function (item) {
+        var li = document.createElement('li');
+        li.textContent = item;
+        ul.appendChild(li);
+      });
+      box.appendChild(ul);
+      bodyEl.appendChild(box);
+    });
+    if (titleEl && tagName) {
+      titleEl.textContent = tagName + ' 更新日志';
+    }
+  }
+
+  function applyReleaseAssets(ver, assets) {
+    if (!ver || !Array.isArray(assets) || !assets.length) return;
+    var byName = {};
+    assets.forEach(function (a) {
+      if (a && a.name) byName[a.name] = a;
+    });
+    document.querySelectorAll('.dl-card[data-channel]').forEach(function (card) {
+      var tpl = card.getAttribute('data-asset');
+      if (!tpl) return;
+      var asset = byName[tpl.replace('{ver}', ver)];
+      if (!asset) return;
+      var sizeText = formatBytes(asset.size);
+      var sha = asset.digest && asset.digest.indexOf('sha256:') === 0 ? asset.digest.slice(7) : '';
+      if (!sizeText && !sha) return;
+      var meta = card.querySelector('.dl-meta');
+      if (!meta) {
+        meta = document.createElement('div');
+        meta.className = 'dl-meta';
+        if (card.firstElementChild) card.firstElementChild.appendChild(meta);
+      }
+      meta.innerHTML = '';
+      if (sizeText) {
+        var sz = document.createElement('span');
+        sz.textContent = '大小：' + sizeText;
+        meta.appendChild(sz);
+      }
+      if (sha) {
+        var hashBtn = document.createElement('button');
+        hashBtn.type = 'button';
+        hashBtn.className = 'dl-hash';
+        copyHashButton(hashBtn, sha);
+        meta.appendChild(hashBtn);
+      }
+    });
+  }
+
+  function loadReleaseNotes(ver) {
+    var cacheKey = 'ling-release-' + (ver || 'latest');
+    try {
+      var cached = sessionStorage.getItem(cacheKey);
+      if (cached) {
+        var parsed = JSON.parse(cached);
+        if (parsed && parsed.body) {
+          renderReleaseChangelog(parsed.tag_name, parsed.body);
+          applyReleaseAssets((parsed.tag_name || '').replace(/^v/, '') || ver, parsed.assets);
+          return;
+        }
+      }
+    } catch (e) {}
+    var apiUrl = ver
+      ? 'https://api.github.com/repos/WanFengnie/LingMusic/releases/tags/v' + encodeURIComponent(ver)
+      : 'https://api.github.com/repos/WanFengnie/LingMusic/releases/latest';
+    fetch(apiUrl, { headers: { Accept: 'application/vnd.github+json' } })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (rel) {
+        if (!rel) return;
+        try {
+          sessionStorage.setItem(cacheKey, JSON.stringify({
+            tag_name: rel.tag_name,
+            body: rel.body,
+            assets: (rel.assets || []).map(function (a) {
+              return { name: a.name, size: a.size, digest: a.digest };
+            })
+          }));
+        } catch (e) {}
+        renderReleaseChangelog(rel.tag_name, rel.body);
+        applyReleaseAssets((rel.tag_name || '').replace(/^v/, '') || ver, rel.assets);
+      })
+      .catch(function () {});
+  }
 
   // Load latest.json manifest
   fetch('latest.json', { cache: 'no-cache' })
@@ -2506,10 +2682,12 @@ try {
         var heroVerTag = document.getElementById('heroVerTag');
         if (heroVerTag) heroVerTag.textContent = 'v' + firstVer;
       }
+      loadReleaseNotes(firstVer);
     })
     .catch(function () {
       var dlStatus = document.getElementById('dlStatus');
       if (dlStatus) dlStatus.textContent = '当前展示最新发行版通道';
+      loadReleaseNotes('');
     });
 })();
 </script>
