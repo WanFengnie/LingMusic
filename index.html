@@ -844,6 +844,15 @@ try {
   .deck-shot.is-more img,
   .deck-shot.is-more .shot-loader { display: none; }
 
+  .deck-shot.is-auto {
+    aspect-ratio: auto;
+  }
+
+  .deck-shot.is-auto img {
+    height: auto;
+    object-fit: contain;
+  }
+
   .deck-shot {
     position: relative;
     width: 100%;
@@ -1797,7 +1806,7 @@ try {
             <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v26-feat-audio.webp">均衡器与输出</button>
           </div>
         </div>
-        <div class="deck-shot">
+        <div class="deck-shot is-auto">
           <img id="deck-core" src="img/v26-feat-lyrics.webp" alt="核心功能与细节预览" loading="lazy">
         </div>
       </article>
