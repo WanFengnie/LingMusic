@@ -859,7 +859,32 @@ try {
     height: 100%;
     object-fit: cover;
     display: block;
+    cursor: zoom-in;
     transition: opacity 0.2s ease;
+  }
+
+  .compare-zoom {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    z-index: 4;
+    padding: 5px 11px;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(18, 19, 22, 0.62);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #FFFFFF;
+    font-family: var(--font);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.18s ease, transform 0.18s ease;
+  }
+
+  .compare-zoom:hover {
+    background: rgba(18, 19, 22, 0.84);
+    transform: translateY(-1px);
   }
 
   .compare-stage img {
@@ -1137,12 +1162,57 @@ try {
   }
 
   .dl-card {
+    position: relative;
     padding: 18px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     gap: 14px;
   }
+
+  .dl-card.is-recommended {
+    border-color: var(--ink);
+    background: var(--glass-bg-hover);
+  }
+
+  .dl-badge {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .dl-meta {
+    margin-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
+  .dl-hash {
+    border: 1px solid var(--rule);
+    background: var(--pill-bg);
+    color: var(--muted);
+    border-radius: 6px;
+    padding: 3px 7px;
+    font-family: var(--mono);
+    font-size: 11px;
+    text-align: left;
+    cursor: pointer;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .dl-hash:hover { color: var(--ink); border-color: var(--rule-strong); }
 
   .dl-card h3 {
     margin: 0;
@@ -1769,9 +1839,9 @@ try {
     </div>
   </div>
   <div class="wrap foot-legal">
-    本软件为闭源免费软件，著作权归 WanFengnie 所有，严禁未经许可的商业分发、二次打包或牟利。随包分发的第三方开源组件（Avalonia UI、NAudio、TagLibSharp 等）按各自许可证（MIT / LGPL-2.1）执行，详见
-    <a href="https://github.com/WanFengnie/LingMusic/blob/main/THIRD-PARTY-NOTICES.md" rel="noopener">THIRD-PARTY-NOTICES.md</a>；本软件按“现状”提供，完整协议与免责边界见
-    <a href="https://github.com/WanFengnie/LingMusic#%E9%A1%B9%E7%9B%AE%E5%8D%8F%E8%AE%AE" rel="noopener">项目协议</a>。
+    本软件为闭源免费软件，著作权归 WanFengnie 所有，严禁未经许可的商业分发、二次打包或牟利 随包分发的第三方开源组件（Avalonia UI、NAudio、TagLibSharp 等）按各自许可证（MIT / LGPL-2.1）执行，详见
+    <a href="https://github.com/WanFengnie/LingMusic/blob/main/THIRD-PARTY-NOTICES.md" rel="noopener">THIRD-PARTY-NOTICES.md</a>；本软件按现状提供，完整协议与免责边界见
+    <a href="https://github.com/WanFengnie/LingMusic#%E9%A1%B9%E7%9B%AE%E5%8D%8F%E8%AE%AE" rel="noopener">项目协议</a>
   </div>
 </footer>
 
