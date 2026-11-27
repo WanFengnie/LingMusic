@@ -1297,6 +1297,22 @@ try {
 
   .foot-links a:hover { color: var(--ink); }
 
+  .foot-legal {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
+    font-size: 12px;
+    line-height: 1.7;
+    opacity: 0.85;
+  }
+
+  .foot-legal a {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .foot-legal a:hover { color: var(--ink); }
+
   /* Responsive */
   @media (max-width: 980px) {
     .dl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1669,7 +1685,7 @@ try {
         <div>
           <h3>Windows</h3>
           <div class="dl-arch">ARM64</div>
-          <p class="dl-req">Windows 10 / 11 ARM64</p>
+          <p class="dl-req">Windows 10 及以上</p>
         </div>
         <a class="dl-btn" href="https://github.com/WanFengnie/LingMusic/releases/latest" rel="noopener">下载最新版</a>
       </article>
@@ -1687,7 +1703,7 @@ try {
         <div>
           <h3>macOS</h3>
           <div class="dl-arch">Apple Silicon</div>
-          <p class="dl-req">macOS 14.0+ · 不支持 Intel Mac</p>
+          <p class="dl-req">macOS 14.0+<br>不支持 Intel Mac</p>
         </div>
         <a class="dl-btn" href="https://github.com/WanFengnie/LingMusic/releases/latest" rel="noopener">下载最新版</a>
       </article>
@@ -1726,7 +1742,7 @@ try {
     </div>
 
     <p class="dl-platform-note">
-      <strong>平台规划与边界：</strong>未来计划支持 <strong>Linux</strong> 与 <strong>TV</strong> 端；<strong>Intel Mac</strong> 将永远不受支持。
+      <strong>平台规划与边界：</strong>未来计划支持 <strong>Linux</strong> 与 <strong>Android TV</strong> 端
     </p>
   </section>
 
@@ -1751,6 +1767,11 @@ try {
       <a href="https://github.com/WanFengnie/LingMusic/releases" rel="noopener">Releases</a>
       <a href="https://github.com/WanFengnie/LingMusic/issues" rel="noopener">反馈 Issue</a>
     </div>
+  </div>
+  <div class="wrap foot-legal">
+    本软件为闭源免费软件，著作权归 WanFengnie 所有，严禁未经许可的商业分发、二次打包或牟利。随包分发的第三方开源组件（Avalonia UI、NAudio、TagLibSharp 等）按各自许可证（MIT / LGPL-2.1）执行，详见
+    <a href="https://github.com/WanFengnie/LingMusic/blob/main/THIRD-PARTY-NOTICES.md" rel="noopener">THIRD-PARTY-NOTICES.md</a>；本软件按“现状”提供，完整协议与免责边界见
+    <a href="https://github.com/WanFengnie/LingMusic#%E9%A1%B9%E7%9B%AE%E5%8D%8F%E8%AE%AE" rel="noopener">项目协议</a>。
   </div>
 </footer>
 
