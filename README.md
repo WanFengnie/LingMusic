@@ -1,7 +1,7 @@
 <div align="center">
   <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/assets/icon.png?v=2" width="112" alt="泠音乐 Ling Music" />
 
-  <h1>泠音乐<br>Ling Music </h1>
+  <h1>泠音乐 · Ling Music </h1>
 
 
   <p>纯原生渲染的现代跨平台音乐播放器</p>
