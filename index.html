@@ -606,6 +606,7 @@ try {
   .tab-strip {
     display: inline-flex;
     flex-wrap: wrap;
+    max-width: 100%;
     gap: 4px;
     padding: 4px;
     border-radius: var(--radius-pill);
@@ -1226,6 +1227,28 @@ try {
     .bento.faq-grid,
     .dl-grid { grid-template-columns: 1fr; }
     .hero { padding-top: calc(var(--nav-h) + env(safe-area-inset-top) + 42px); }
+    .compare-card,
+    .deck-card { padding: 14px; }
+    .tab-strip {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .tab-strip::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex-shrink: 0;
+      white-space: nowrap;
+      padding: 5px 11px;
+      font-size: 12px;
+    }
+    .compare-badge {
+      top: 10px;
+      padding: 3px 9px;
+      font-size: 11px;
+    }
+    .compare-badge.left { left: 10px; }
+    .compare-badge.right { right: 10px; }
   }
 </style>
 </head>
@@ -1742,6 +1765,9 @@ try {
       if (!preset) return;
       btn.parentElement.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.remove('active'); });
       btn.classList.add('active');
+      if (btn.parentElement.scrollWidth > btn.parentElement.clientWidth) {
+        btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      }
       loadSwapImages(stage, [
         { img: beforeImg, src: preset.before },
         { img: afterImg, src: preset.after }
@@ -1762,6 +1788,9 @@ try {
       btn.addEventListener('click', function () {
         strip.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.remove('active'); });
         btn.classList.add('active');
+        if (strip.scrollWidth > strip.clientWidth) {
+          btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }
         if (targetImg) {
           loadSwapImages(shotBox, [{ img: targetImg, src: btn.getAttribute('data-src') }]);
         }
