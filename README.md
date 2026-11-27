@@ -25,26 +25,67 @@
 
 ## 界面预览
 
-> 🚧施工中
+> 🚧施工中（目前已更新 Windows 桌面端截图，其余平台持续补充中）
 
 ### 桌面端（Windows / macOS）
 
-<!-- 精选双列预览（推荐宽度 49%） -->
-<!--
 <p align="center">
-  <img src="" width="49%" alt="播放页 · 圆角封面" />
-  <img src="" width="49%" alt="播放页 · 黑胶 / 像素封面" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-np-rounded.webp" width="49%" alt="播放页 · 圆角封面" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-np-vinyl.webp" width="49%" alt="播放页 · 黑胶唱片" />
 </p>
 <p align="center">
-  <img src="" width="49%" alt="主界面 · 扁平 / 浮岛风格" />
-  <img src="" width="49%" alt="画布（Beta）/ 歌单海报墙" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-main-island-dark.webp" width="49%" alt="主界面 · 浮岛风格" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-main-canvas-list.webp" width="49%" alt="画布（Beta）" />
 </p>
--->
 
 <details>
 <summary>展开查看更多桌面端截图</summary>
 
-<!-- 更多桌面端截图（舞台特效 / 桌面歌词 / 迷你播放器 / 设置面板等） -->
+#### 整体 UI 与背景风格
+<p align="center">
+  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-main-island-light.webp" width="49%" alt="浮岛 · 浅色" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-main-island-cover.webp" width="49%" alt="浮岛 · 封面取色" />
+</p>
+<p align="center">
+  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-main-flat-cover.webp" width="49%" alt="扁平 · 封面取色" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-compare-sand.webp" width="49%" alt="流沙背景" />
+</p>
+<p align="center">
+  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-compare-flow.webp" width="49%" alt="流光背景" />
+</p>
+
+#### 播放页外观
+<p align="center">
+  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-np-pixel.webp" width="49%" alt="播放页 · 像素" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-np-sand.webp" width="49%" alt="播放页 · 流沙" />
+</p>
+<p align="center">
+  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-np-solid.webp" width="49%" alt="播放页 · 流光" />
+</p>
+
+#### 歌词舞台特效
+<p align="center">
+  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-stage-flow.webp" width="49%" alt="舞台 · 流光" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-stage-neon.webp" width="49%" alt="舞台 · 霓虹" />
+</p>
+<p align="center">
+  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-stage-typewriter.webp" width="49%" alt="舞台 · 打字机" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-stage-scatter.webp" width="49%" alt="舞台 · 星散" />
+</p>
+
+#### 玻璃材质与参数调节
+<p align="center">
+  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-glass-live-default.webp" width="49%" alt="毛玻璃 · 默认" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-glass-live-clear.webp" width="49%" alt="毛玻璃 · 高透" />
+</p>
+<p align="center">
+  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-glass-live-frost.webp" width="49%" alt="毛玻璃 · 磨砂" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-glass-liquid-default.webp" width="49%" alt="液态玻璃 · 默认" />
+</p>
+<p align="center">
+  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-glass-liquid-clear.webp" width="49%" alt="液态玻璃 · 强折射" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-glass-liquid-frost.webp" width="49%" alt="液态玻璃 · 磨砂" />
+</p>
 
 </details>
 
