@@ -1387,6 +1387,17 @@ try {
     .changelog-cols { grid-template-columns: 1fr; }
   }
 
+  .faq-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    align-items: start;
+  }
+
+  @media (max-width: 720px) {
+    .faq-grid { grid-template-columns: 1fr; }
+  }
+
   /* Sponsor */
   .sponsor-card {
     padding: 28px;
@@ -1605,6 +1616,7 @@ try {
       <a href="#preview">预览</a>
       <a href="#features">特性</a>
       <a href="#download">下载</a>
+      <a href="#faq">FAQ</a>
       <a href="#sponsor">赞助</a>
     </div>
     <div class="nav-actions">
@@ -1620,6 +1632,7 @@ try {
     <a href="#preview">界面预览</a>
     <a href="#features">核心特性</a>
     <a href="#download">下载客户端</a>
+    <a href="#faq">常见问题</a>
     <a href="#sponsor">赞助支持</a>
     <a href="https://github.com/WanFengnie/LingMusic" rel="noopener">GitHub 仓库</a>
   </div>
@@ -1718,7 +1731,7 @@ try {
         <div class="deck-shot">
           <img id="deck-stage" src="img/v26-main-canvas-list.webp" alt="画布与仅歌词舞台切换" loading="lazy">
           <div class="deck-more" aria-label="其余歌词舞台样式">
-            <p class="deck-more-note">仅歌词模式还提供以下 4 种舞台动效（暂未放图）：</p>
+            <p class="deck-more-note">歌词模式还提供以下 4 种舞台动效：</p>
             <div class="stage-more-grid">
               <div class="stage-item">
                 <div class="stage-item-head">
@@ -1972,6 +1985,56 @@ try {
       <strong>平台规划与边界：</strong>未来计划支持 <strong>Linux</strong> 与 <strong>Android TV</strong> 端。<br>
       <strong>校验与网络提示：</strong>下载直链托管于 GitHub Releases，若国内下载较慢建议开启代理，另外可以前往「发布页」获取
     </p>
+  </section>
+
+  <section id="faq">
+    <div class="sec-head">
+      <h2>常见问题</h2>
+    </div>
+
+    <div class="faq-grid">
+      <details class="note-box">
+        <summary>本地歌曲没有封面或歌词？</summary>
+        <div class="note-body">
+          封面优先读取音频内嵌图；歌词优先读取内嵌歌词，其次读取同目录同名 <code>.lrc</code> 文件。
+        </div>
+      </details>
+
+      <details class="note-box">
+        <summary>「从曲库移除」会删我的文件吗？</summary>
+        <div class="note-body">
+          不会。移除单曲默认只把它从曲库隐藏（重新导入该文件夹会再次出现）；只有勾选「删除本地」才会真正删除音频文件及同名 <code>.lrc</code>。
+        </div>
+      </details>
+
+      <details class="note-box">
+        <summary>界面掉帧、卡顿或耗电较高怎么办？</summary>
+        <div class="note-body">
+          可在「设置」中将实时毛玻璃切换为非实时模糊或纯色，背景动态改为静态或纯色，并调低动效档位或开启「减少动效」。
+        </div>
+      </details>
+
+      <details class="note-box">
+        <summary>重装或换设备时怎么迁移设置？</summary>
+        <div class="note-body">
+          可在设置中使用「导出 / 导入」功能迁移界面、音质、播放等偏好设置；本地曲库文件夹需在新设备重新导入。
+        </div>
+      </details>
+
+      <details class="note-box">
+        <summary>iOS 怎么导入本地歌曲？</summary>
+        <div class="note-body">
+          通过系统「文件」App 将音乐文件放入 <code>我的 iPhone / iPad → 泠音乐 → Music</code> 文件夹（或在应用内选择目录）后，刷新曲库即可。
+        </div>
+      </details>
+
+      <details class="note-box">
+        <summary>支持哪些音频格式？能改标签吗？</summary>
+        <div class="note-body">
+          支持 FLAC、WAV、AIFF、APE 等无损格式以及 MP3、AAC / M4A、OPUS、OGG、WMA；可在程序内编辑标题、艺人、专辑等标签并写回文件。
+        </div>
+      </details>
+    </div>
   </section>
 
   <section id="sponsor">
