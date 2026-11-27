@@ -1235,6 +1235,22 @@ try {
     color: var(--ink);
   }
 
+  .dl-platform-note {
+    margin: 14px 0 0;
+    padding: 12px 16px;
+    background: var(--glass-bg);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-md);
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  .dl-platform-note strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
   /* Sponsor */
   .sponsor-card {
     padding: 28px;
@@ -1671,7 +1687,7 @@ try {
         <div>
           <h3>macOS</h3>
           <div class="dl-arch">Apple Silicon</div>
-          <p class="dl-req">macOS 14.0 及以上</p>
+          <p class="dl-req">macOS 14.0+ · 不支持 Intel Mac</p>
         </div>
         <a class="dl-btn" href="https://github.com/WanFengnie/LingMusic/releases/latest" rel="noopener">下载最新版</a>
       </article>
@@ -1708,6 +1724,10 @@ try {
         </div>
       </details>
     </div>
+
+    <p class="dl-platform-note">
+      <strong>平台规划与边界：</strong>未来计划支持 <strong>Linux</strong> 与 <strong>TV</strong> 端；<strong>Intel Mac</strong> 将永远不受支持。
+    </p>
   </section>
 
   <section id="sponsor">
