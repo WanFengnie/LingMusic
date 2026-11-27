@@ -3,21 +3,33 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>泠音乐 Ling Music — 现代跨平台音乐播放器 (Windows & Android)</title>
-<meta name="description" content="泠音乐（Ling Music）是一款基于 Avalonia 构建的跨平台播放器，在坚持纯原生渲染架构的同时，提供现代化的界面设计与交互体验 (Windows &amp; Android)。支持 FLAC 等无损本地曲库、逐字歌词、日文注音与双语翻译，歌词模式九种特效，封面自适应取色，浮岛与扁平两种主题，多种自定义样式。免费下载，支持 Windows 10/11 与 Android 8.0+。">
-<meta name="keywords" content="泠音乐,Ling Music,Windows音乐播放器,Android音乐播放器,美观,精简,自定义,特效,本地音乐播放器,无损音乐播放器,逐字歌词,日文注音,歌词特效,FLAC播放器,音乐播放器下载">
+<script>
+try {
+  var saved = localStorage.getItem('ling-theme');
+  var theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  document.documentElement.dataset.theme = theme;
+} catch (e) {
+  document.documentElement.dataset.theme = 'dark';
+}
+</script>
+<title>泠音乐 Ling Music — 纯原生跨平台本地无损音乐播放器 (Windows / Android / macOS / iOS)</title>
+<meta name="description" content="泠音乐（Ling Music）是一款基于 Avalonia 原生渲染的免费跨平台本地无损音乐播放器，支持 Windows（x64 / ARM64）、Android、macOS 与 iOS。支持 FLAC/WAV/APE 等无损格式、内嵌标签读写、逐字歌词、内置日文注音与双语翻译、九种舞台特效、扁平/浮岛/画布风格及实时毛玻璃调节。">
+<meta name="keywords" content="泠音乐,Ling Music,本地音乐播放器,无损音乐播放器,FLAC播放器,Windows音乐播放器,Android音乐播放器,macOS音乐播放器,iOS音乐播放器,逐字歌词,日文注音,Avalonia,免费音乐播放器">
 <meta name="author" content="WanFengnie">
-<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="theme-color" content="#EDEEF0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121316" media="(prefers-color-scheme: dark)">
 <meta name="google-site-verification" content="UYmXcX9xkuFKrh8Redz8rt_AiE0zHiDmEjh4b6gQNzs" />
 <link rel="canonical" href="https://lingmusic.cruxs.net/">
 <link rel="icon" type="image/svg+xml" href="app.svg?v=2">
 <link rel="alternate icon" href="favicon.ico?v=2">
+<link rel="apple-touch-icon" href="app.png?v=2">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="泠音乐 Ling Music">
-<meta property="og:title" content="泠音乐 Ling Music — 美观易用的现代原生跨平台音乐播放器 (Windows & Android)">
-<meta property="og:description" content="美观,精简,多种自定义样式,Windows 10/11、Android 8.0+ 免费下载。">
+<meta property="og:title" content="泠音乐 Ling Music — 纯原生跨平台本地无损音乐播放器">
+<meta property="og:description" content="Avalonia 原生渲染，免费支持 Windows、Android、macOS 与 iOS。无损本地曲库、逐字与日文注音歌词、九种舞台特效、扁平/浮岛/画布风格。">
 <meta property="og:image" content="https://lingmusic.cruxs.net/app.png?v=2">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1024">
@@ -28,615 +40,1673 @@
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="泠音乐 Ling Music —美观易用的现代原生跨平台音乐播放器 (Windows & Android)">
-<meta name="twitter:description" content="美观,精简,多种自定义样式,Windows 10/11、Android 8.0+ 免费下载">
+<meta name="twitter:title" content="泠音乐 Ling Music — 纯原生跨平台本地无损音乐播放器">
+<meta name="twitter:description" content="Avalonia 原生渲染，覆盖 Windows、Android、macOS 与 iOS。无损本地曲库、逐字歌词与日文注音、九种舞台特效，免费下载。">
 <meta name="twitter:image" content="https://lingmusic.cruxs.net/app.png?v=2">
 <meta name="twitter:image:alt" content="泠音乐 Ling Music 图标">
 
 <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebSite",
-        "@id": "https://lingmusic.cruxs.net/#website",
-        "name": "泠音乐 Ling Music",
-        "alternateName": ["泠音乐", "Ling Music"],
-        "url": "https://lingmusic.cruxs.net/",
-        "inLanguage": "zh-CN"
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://lingmusic.cruxs.net/#website",
+      "name": "泠音乐 Ling Music",
+      "alternateName": ["泠音乐", "Ling Music"],
+      "url": "https://lingmusic.cruxs.net/",
+      "inLanguage": "zh-CN"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://lingmusic.cruxs.net/#app",
+      "name": "泠音乐 Ling Music",
+      "alternateName": ["泠音乐", "Ling Music"],
+      "softwareVersion": "2.6.0",
+      "dateModified": "2026-11-27",
+      "operatingSystem": "Windows 10, Windows 11, Android 8.0+, macOS 14.0+, iOS 15.0+",
+      "processorRequirements": "x64, ARM64, Apple Silicon",
+      "applicationCategory": "MultimediaApplication",
+      "applicationSubCategory": "MusicPlayer",
+      "inLanguage": "zh-CN",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "CNY",
+        "availability": "https://schema.org/InStock"
       },
-      {
-        "@type": "SoftwareApplication",
-        "@id": "https://lingmusic.cruxs.net/#app",
-        "name": "泠音乐 Ling Music",
-        "alternateName": "Ling Music",
-        "operatingSystem": "Windows 10, Windows 11, Android 8.0+",
-        "applicationCategory": "MultimediaApplication",
-        "applicationSubCategory": "Music Player",
-        "inLanguage": "zh-CN",
-        "isAccessibleForFree": true,
-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
-        "description": "美观易用的现代原生跨平台音乐播放器 (Windows & Android)。本地曲库、逐字歌词、日文注音与双语翻译，歌词模式九种特效，封面自适应取色，浮岛与扁平两种主题，多种自定义样式。免费下载。",
-        "featureList": [
-          "本地曲库：FLAC、WAV、AIFF、APE、MP3、AAC / M4A、OPUS、OGG、WMA，标签、内嵌封面与歌词可编辑并写回文件",
-          "逐字歌词、日文注音与双语翻译对照",
-          "歌词模式九种特效，闲置自动沉浸",
-          "浮岛与扁平两种主题；流光、流沙、纯色背景；封面自适应取色",
-          "圆角、黑胶唱片、像素三种封面样式",
-          "倍速播放、定时关闭、无缝播放与切歌淡入淡出",
-          "桌面歌词与迷你播放器窗口（Windows）"
-        ],
-        "image": "https://lingmusic.cruxs.net/app.png?v=2",
-        "screenshot": [
-          "https://lingmusic.cruxs.net/img/desktop-rounded.webp",
-          "https://lingmusic.cruxs.net/img/desktop-stage-neon.webp",
-          "https://lingmusic.cruxs.net/img/desktop-home.webp",
-          "https://lingmusic.cruxs.net/img/desktop-list-island.webp",
-          "https://lingmusic.cruxs.net/img/phone-home.webp"
-        ],
-        "url": "https://lingmusic.cruxs.net/",
-        "downloadUrl": "https://github.com/WanFengnie/LingMusic/releases",
-        "author": { "@type": "Person", "name": "WanFengnie", "url": "https://github.com/WanFengnie" }
+      "description": "纯原生渲染的现代跨平台本地无损音乐播放器，覆盖 Windows、Android、macOS 与 iOS。支持 FLAC 等无损曲库、逐字歌词与内置日文注音、九种舞台特效、扁平/浮岛/画布风格与实时毛玻璃调节。",
+      "featureList": [
+        "本地无损曲库：FLAC、WAV、AIFF、APE、MP3、AAC / M4A、OPUS、OGG、WMA，支持内嵌标签、封面与歌词读写",
+        "逐字歌词、内置算法日文罗马音/假名注音与双语翻译对照",
+        "仅歌词模式支持九种舞台特效、对齐方式调整与闲置自动隐藏控件",
+        "扁平、浮岛、画布（Beta）三种界面风格，浅色/深色/跟随系统/封面取色，实时毛玻璃可调",
+        "圆角、黑胶唱片、像素三种封面样式",
+        "倍速播放、定时关闭、无缝播放、音量均衡、均衡器与 Windows 音频独占 / Android USB 解码器直出",
+        "桌面歌词与迷你播放器窗口（Windows / macOS）"
+      ],
+      "image": "https://lingmusic.cruxs.net/app.png?v=2",
+      "url": "https://lingmusic.cruxs.net/",
+      "downloadUrl": "https://github.com/WanFengnie/LingMusic/releases",
+      "installUrl": "https://github.com/WanFengnie/LingMusic/releases",
+      "releaseNotes": "https://github.com/WanFengnie/LingMusic/releases",
+      "sameAs": [
+        "https://github.com/WanFengnie/LingMusic"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "WanFengnie",
+        "url": "https://github.com/WanFengnie"
       }
-    ]
-  }
+    }
+  ]
+}
 </script>
 
 <style>
-:root{
-  --bg:#0e0e10;
-  --card:rgba(255,255,255,.04);
-  --card-border:rgba(255,255,255,.08);
-  --text:#ececef;
-  --text-dim:#9a9aa2;
-  --bar-h:56px;
-  --safe-top:env(safe-area-inset-top,0px);
-  --safe-bot:env(safe-area-inset-bottom,0px);
-  --pad-top:40px;
-  --pad-bot:40px;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-body{
-  background:var(--bg);color:var(--text);
-  font-family:"Microsoft YaHei","PingFang SC","Segoe UI",system-ui,sans-serif;
-  min-height:100vh;min-height:100svh;display:flex;flex-direction:column;
-  align-items:center;justify-content:flex-start;text-align:center;
-  padding:calc(var(--bar-h) + var(--pad-top) + var(--safe-top)) 20px
-          calc(var(--pad-bot) + var(--safe-bot));line-height:1.7;
-  background-image:
-    radial-gradient(1000px 600px at 80% -10%, rgba(255,255,255,.045), transparent 60%),
-    radial-gradient(800px 550px at 10% 30%, rgba(255,255,255,.03), transparent 60%);
-}
-::selection{background:rgba(255,255,255,.25)}
-
-.logo{
-  width:112px;height:112px;border-radius:28px;
-  box-shadow:0 16px 56px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.12);
-  animation:float 5s ease-in-out infinite;
-}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-
-h1{
-  margin-top:30px;font-size:clamp(46px,8vw,76px);font-weight:800;letter-spacing:3px;color:#fff;
-}
-.en{color:var(--text-dim);font-size:clamp(13px,2vw,17px);letter-spacing:8px;margin-top:4px;text-transform:uppercase}
-.slogan{margin-top:24px;font-size:clamp(16px,2.4vw,21px)}
-.sub{color:var(--text-dim);font-size:14px;margin-top:8px}
-
-.badges{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:26px}
-.badge{
-  font-size:12.5px;padding:5px 13px;border-radius:999px;
-  background:var(--card);border:1px solid var(--card-border);color:var(--text-dim);
-}
-.badge b{color:#fff;font-weight:600}
-
-.cta{display:flex;gap:14px;margin-top:38px;flex-wrap:wrap;justify-content:center}
-.btn{
-  display:inline-flex;align-items:center;gap:8px;
-  padding:12px 26px;border-radius:12px;text-decoration:none;
-  font-size:15px;font-weight:600;transition:.25s;border:1px solid transparent;
-}
-.btn-primary{color:#0e0e10;background:#fff;box-shadow:0 4px 24px rgba(255,255,255,.12)}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(255,255,255,.22)}
-.btn-ghost{color:var(--text);border-color:var(--card-border);background:var(--card)}
-.btn-ghost:hover{border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.08)}
-
-.hero{
-  min-height:calc(100vh - var(--bar-h) - var(--pad-top) - var(--pad-bot));min-height:calc(100svh - var(--bar-h) - var(--pad-top) - var(--pad-bot) - var(--safe-top) - var(--safe-bot));display:flex;flex-direction:column;
-  align-items:center;justify-content:center;justify-content:safe center;position:relative;
-}
-.scroll-hint{
-  position:absolute;left:50%;bottom:0;transform:translateX(-50%);
-  display:flex;flex-direction:column;align-items:center;gap:4px;
-  color:var(--text-dim);font-size:12px;letter-spacing:3px;text-decoration:none;
-  transition:opacity .4s,color .25s;
-}
-.scroll-hint span{margin-right:-3px}
-.scroll-hint:hover{color:#fff}
-.scroll-hint svg{width:22px;height:22px;animation:nudge 1.8s ease-in-out infinite}
-.scroll-hint.off{opacity:0;pointer-events:none}
-@keyframes nudge{0%,100%{transform:translateY(0);opacity:.55}50%{transform:translateY(7px);opacity:1}}
-@media (max-height:680px){.scroll-hint{display:none}}
-main{width:100%;min-width:0;display:flex;flex-direction:column;align-items:center}
-section{width:100%;max-width:1120px;margin-top:128px}
-.eyebrow{color:var(--text-dim);font-size:12.5px;letter-spacing:6px;text-transform:uppercase}
-.eyebrow2{color:var(--text-dim);font-size:16px;letter-spacing:6px;text-transform:uppercase}
-h2{margin-top:10px;font-size:clamp(26px,4.2vw,40px);font-weight:800;letter-spacing:1.5px;color:#fff;line-height:1.35}
-.lead{color:var(--text-dim);font-size:15px;max-width:600px;margin:14px auto 0}
-
-/* 桌面端封面样式切换 */
-.tabs{
-  display:inline-flex;gap:4px;margin-top:30px;padding:4px;border-radius:999px;
-  background:var(--card);border:1px solid var(--card-border);
-}
-.tab{
-  font:inherit;font-size:13.5px;font-weight:600;color:var(--text-dim);cursor:pointer;
-  padding:7px 18px;border-radius:999px;border:0;background:transparent;transition:.25s;
-}
-.tab:hover{color:#fff}
-.tab.on{color:#fff;background:rgba(255,255,255,.14)}
-.tab:focus-visible{outline:2px solid rgba(255,255,255,.6);outline-offset:2px}
-.stage{display:grid;margin-top:18px;align-items:center}
-.stage img{
-  grid-area:1/1;width:100%;height:auto;opacity:0;transform:scale(.985);border-radius:10px;
-  box-shadow:0 24px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.1);
-  transition:opacity .5s ease,transform .5s ease;pointer-events:none;
-}
-.stage img.on{opacity:1;transform:none}
-.stage .more{
-  grid-area:1/1;aspect-ratio:1600/1119;box-sizing:border-box;border-radius:10px;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:0 24px;
-  background:var(--card);border:1px solid var(--card-border);
-  opacity:0;transform:scale(.985);transition:opacity .5s ease,transform .5s ease;pointer-events:none;
-}
-.stage .more.on{opacity:1;transform:none;pointer-events:auto}
-.stage .more h3{font-size:clamp(22px,3.4vw,34px)}
-.stage .more p{color:var(--text-dim);font-size:15px}
-.caption{color:var(--text-dim);font-size:13.5px;margin-top:6px;min-height:1.7em}
-
-/* 手机 */
-.phones{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:40px 22px;margin:44px auto 0;max-width:1100px;
-}
-.phones figure,.pair figure{margin:0}
-.phones img{
-  width:100%;height:auto;display:block;border-radius:26px;
-  box-shadow:0 18px 60px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.1);
-}
-figcaption{color:var(--text-dim);font-size:13px;margin-top:14px}
-
-.lands{display:grid;grid-template-columns:repeat(1,1fr);gap:22px;margin:56px auto 0;max-width:1100px;align-items:start}
-.lands figure{margin:0}
-.lands img{
-  width:100%;height:auto;display:block;border-radius:14px;
-  box-shadow:0 18px 60px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.1);
-}
-
-/* 大屏 */
-.pair{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 22px;margin-top:44px;align-items:start}
-.pair img{
-  width:100%;height:auto;display:block;border-radius:18px;
-  box-shadow:0 18px 60px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.1);
-}
-
-/* 功能 */
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px;text-align:left}
-.cell{
-  padding:24px 24px 26px;border-radius:18px;
-  background:var(--card);border:1px solid var(--card-border);transition:.25s;
-}
-.cell:hover{border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.06)}
-.cell h3{font-size:16.5px;color:#fff;font-weight:700;letter-spacing:.5px}
-.cell p{color:var(--text-dim);font-size:13.5px;margin-top:8px;line-height:1.8}
-
-/* 下载 */
-.dl{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:44px auto 0;max-width:760px}
-.dl .cell{text-align:center;padding:30px 24px}
-.dl .cell h3{font-size:20px}
-
-@media (max-width:860px){
-  section{margin-top:96px}
-  .grid{grid-template-columns:repeat(2,1fr)}
-  .phones{
-    grid-template-columns:repeat(7,62vw);gap:22px;max-width:none;overflow-x:auto;scroll-snap-type:x mandatory;
-    margin-left:-20px;margin-right:-20px;padding:0 20px 28px;scrollbar-width:none;
-    overscroll-behavior-x:contain;
+  :root {
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Noto Sans SC", system-ui, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    --radius-sm: 10px;
+    --radius-md: 16px;
+    --radius-lg: 22px;
+    --radius-pill: 999px;
+    --max-w: 1120px;
+    --nav-h: 64px;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .phones::-webkit-scrollbar{display:none}
-  .phones figure{scroll-snap-align:center}
-  .pair,.lands{grid-template-columns:1fr}
-}
-@media (max-width:560px){
-  :root{--pad-top:24px}
-  body{padding-left:28px;padding-right:28px}
-  .phones{margin-left:-28px;margin-right:-28px;padding-left:28px;padding-right:28px}
-  .grid,.dl{grid-template-columns:1fr}
-  .tabs{max-width:100%;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
-  .tabs::-webkit-scrollbar{display:none}
-  .tab{padding:7px 12px;font-size:13px;white-space:nowrap;flex:none}
-  .pair{
-    grid-template-columns:repeat(6,82vw);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;
-    margin-left:-28px;margin-right:-28px;padding:0 28px 28px;scrollbar-width:none;overscroll-behavior-x:contain;
-  }
-  .pair::-webkit-scrollbar{display:none}
-  .pair figure{scroll-snap-align:center}
-  section{margin-top:84px}
-  footer{margin-top:84px}
-  .slogan,h2,.lead,.caption,figcaption,.dl .cell p,footer .disc{text-wrap:balance;word-break:auto-phrase}
-  .slogan span{display:inline-block}
-  .logo{margin-top:auto}
-  .scroll-hint{position:static;transform:none;display:flex;margin-top:auto;padding-top:32px}
-  .cta{flex-direction:column;align-items:stretch;gap:12px;width:100%;max-width:280px;margin-left:auto;margin-right:auto}
-  .btn{justify-content:center}
-  .stage{margin-left:-16px;margin-right:-16px}
-  .stage img,.stage .more{border-radius:7px}
-  a,button{-webkit-tap-highlight-color:transparent}
-}
-@media (hover:none){
-  .btn-primary:hover{transform:none;box-shadow:0 4px 24px rgba(255,255,255,.12)}
-  .cell:hover{border-color:var(--card-border);background:var(--card)}
-  .btn:active,.tab:active{opacity:.75}
-}
-@media (prefers-reduced-motion:reduce){
-  .logo,.scroll-hint svg{animation:none}
-  .stage img{transition:none}
-}
 
-footer{
-  margin-top:112px;color:var(--text-dim);font-size:12.5px;line-height:2;max-width:640px;
-}
-footer a{color:var(--text-dim);text-decoration:none;border-bottom:1px dashed rgba(255,255,255,.25)}
-footer a:hover{color:#fff}
-footer .disc{opacity:.7;margin-top:8px}
+  :root,
+  [data-theme="light"] {
+    color-scheme: light;
+    --bg: #EDEEF0;
+    --bg-elevated: rgba(255, 255, 255, 0.72);
+    --ink: #15171A;
+    --muted: #656A73;
+    --rule: rgba(21, 23, 26, 0.09);
+    --rule-strong: rgba(21, 23, 26, 0.16);
+    --accent: #15171A;
+    --accent-ink: #FFFFFF;
+    --brand: #E53945;
+    --glow1: #B9C2CE;
+    --glow2: #D7D2CC;
+    --glow-op: 0.42;
+    --glass-bg: rgba(255, 255, 255, 0.48);
+    --glass-bg-hover: rgba(255, 255, 255, 0.72);
+    --glass-edge: rgba(255, 255, 255, 0.78);
+    --glass-shadow: 0 10px 30px rgba(20, 23, 30, 0.06);
+    --skeleton-bg: #E3E5E9;
+    --skeleton-card: #ECEEF1;
+    --skeleton-line: rgba(21, 23, 26, 0.10);
+    --skeleton-accent: rgba(21, 23, 26, 0.18);
+    --pill-bg: rgba(21, 23, 26, 0.05);
+  }
 
-/* 顶栏 */
-html{scroll-padding-top:calc(68px + var(--safe-top))}
-@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-.topbar{
-  position:fixed;top:0;left:0;right:0;z-index:50;
-  height:calc(var(--bar-h) + var(--safe-top));padding:var(--safe-top) 28px 0;
-  display:flex;align-items:center;justify-content:space-between;gap:16px;text-align:left;
-  background:rgba(14,14,16,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--card-border);
-}
-.tb-brand{display:flex;align-items:center;gap:10px;color:#fff;font-size:15px;font-weight:700;letter-spacing:1px;text-decoration:none;white-space:nowrap}
-.tb-brand img{width:26px;height:26px;border-radius:7px}
-.tb-links,.tb-nav{display:flex;align-items:center;gap:2px}
-.tb-links a{color:var(--text-dim);font-size:13.5px;text-decoration:none;padding:6px 12px;border-radius:999px;white-space:nowrap;transition:color .2s,background .2s}
-.tb-links a:hover{color:#fff;background:rgba(255,255,255,.08)}
-.tb-links a:focus-visible{outline:2px solid rgba(255,255,255,.6);outline-offset:2px}
-.tb-links a.tb-cta{color:#0e0e10;background:#fff;font-weight:600;margin-left:8px}
-.tb-links a.tb-cta:hover{background:#fff;opacity:.88}
-.tb-menu{display:none}
-@media (max-width:560px){
-  .topbar{padding:var(--safe-top) 16px 0}
-  .tb-links{gap:6px}
-  .tb-links a.tb-cta{margin-left:0}
-  .tb-nav{
-    display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;
-    padding:8px 12px 12px;background:rgba(14,14,16,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
-    border-bottom:1px solid var(--card-border);
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #121316;
+    --bg-elevated: rgba(28, 30, 36, 0.72);
+    --ink: #ECECEE;
+    --muted: #8E929B;
+    --rule: rgba(255, 255, 255, 0.08);
+    --rule-strong: rgba(255, 255, 255, 0.16);
+    --accent: #ECECEE;
+    --accent-ink: #121316;
+    --brand: #FC3C44;
+    --glow1: #26304A;
+    --glow2: #30293A;
+    --glow-op: 0.48;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-bg-hover: rgba(255, 255, 255, 0.09);
+    --glass-edge: rgba(255, 255, 255, 0.11);
+    --glass-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+    --skeleton-bg: #181A1F;
+    --skeleton-card: #1F2228;
+    --skeleton-line: rgba(255, 255, 255, 0.08);
+    --skeleton-accent: rgba(255, 255, 255, 0.18);
+    --pill-bg: rgba(255, 255, 255, 0.07);
   }
-  .topbar.open .tb-nav{display:flex}
-  .tb-nav a{padding:11px 14px;font-size:15px;border-radius:10px}
-  .tb-menu{
-    display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;
-    border:0;border-radius:999px;background:transparent;color:var(--text);cursor:pointer;
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
-  .tb-menu svg{width:22px;height:22px}
-  .tb-menu:focus-visible{outline:2px solid rgba(255,255,255,.6);outline-offset:2px}
-  .tb-menu .x,.topbar.open .tb-menu .bars{display:none}
-  .topbar.open .tb-menu .x{display:block}
-}
+
+  body {
+    margin: 0;
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    overflow-x: hidden;
+    transition: background-color 0.28s var(--ease), color 0.28s var(--ease);
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  /* Ambient Glow Layer */
+  .ambient {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(110px);
+    opacity: var(--glow-op);
+    will-change: transform;
+  }
+
+  .glow-1 {
+    width: 58vw;
+    height: 58vw;
+    max-width: 760px;
+    max-height: 760px;
+    top: -18vw;
+    left: -10vw;
+    background: var(--glow1);
+    animation: drift1 26s ease-in-out infinite alternate;
+  }
+
+  .glow-2 {
+    width: 50vw;
+    height: 50vw;
+    max-width: 680px;
+    max-height: 680px;
+    top: 24vh;
+    right: -12vw;
+    background: var(--glow2);
+    animation: drift2 32s ease-in-out infinite alternate;
+  }
+
+  @keyframes drift1 {
+    from { transform: translate3d(0, 0, 0) scale(1); }
+    to { transform: translate3d(6vw, 4vh, 0) scale(1.08); }
+  }
+
+  @keyframes drift2 {
+    from { transform: translate3d(0, 0, 0) scale(1); }
+    to { transform: translate3d(-5vw, -5vh, 0) scale(1.06); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .glow { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 0 max(20px, env(safe-area-inset-left));
+    padding-right: max(20px, env(safe-area-inset-right));
+  }
+
+  /* Top Navigation (Floating Glass Pill) */
+  .topbar {
+    position: fixed;
+    top: calc(14px + env(safe-area-inset-top));
+    left: 0;
+    right: 0;
+    z-index: 50;
+    pointer-events: none;
+    padding: 0 16px;
+  }
+
+  .topbar-inner {
+    pointer-events: auto;
+    max-width: 680px;
+    margin: 0 auto;
+    height: 50px;
+    padding: 0 8px 0 14px;
+    border-radius: var(--radius-pill);
+    background: var(--glass-bg);
+    backdrop-filter: blur(24px) saturate(170%);
+    -webkit-backdrop-filter: blur(24px) saturate(170%);
+    border: 1px solid var(--glass-edge);
+    box-shadow: var(--glass-shadow);
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-weight: 600;
+    font-size: 14.5px;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+
+  .brand img {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+
+  .nav-links a {
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    transition: color 0.18s ease, background-color 0.18s ease;
+    white-space: nowrap;
+  }
+
+  .nav-links a:hover {
+    color: var(--ink);
+    background: var(--pill-bg);
+  }
+
+  .nav-actions {
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .icon-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius-pill);
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+  }
+
+  .icon-btn:hover {
+    background: var(--pill-bg);
+    color: var(--ink);
+    border-color: var(--rule);
+  }
+
+  .icon-btn svg {
+    width: 16px;
+    height: 16px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .menu-toggle { display: none; }
+
+  .mobile-menu {
+    pointer-events: auto;
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    max-width: 680px;
+    margin: 8px auto 0;
+    padding: 10px 14px;
+    border-radius: var(--radius-lg);
+    background: var(--glass-bg);
+    backdrop-filter: blur(24px) saturate(170%);
+    -webkit-backdrop-filter: blur(24px) saturate(170%);
+    border: 1px solid var(--glass-edge);
+    box-shadow: var(--glass-shadow);
+  }
+
+  .mobile-menu.open { display: flex; }
+
+  .mobile-menu a {
+    padding: 9px 10px;
+    border-radius: 10px;
+    font-size: 14.5px;
+    color: var(--muted);
+  }
+
+  .mobile-menu a:hover {
+    color: var(--ink);
+    background: var(--pill-bg);
+  }
+
+  /* Hero */
+  .hero {
+    padding: calc(var(--nav-h) + env(safe-area-inset-top) + 118px) 0 96px;
+    text-align: center;
+  }
+
+  .hero-icon {
+    width: 128px;
+    height: 128px;
+    border-radius: 26px;
+    margin-bottom: 28px;
+    box-shadow: var(--glass-shadow);
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 14px;
+    border-radius: var(--radius-pill);
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-edge);
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-bottom: 20px;
+    backdrop-filter: blur(12px);
+  }
+
+  .hero h1 {
+    margin: 0;
+    font-size: clamp(48px, 7.6vw, 80px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.16;
+  }
+
+  .hero .subtitle-en {
+    margin: 16px 0 0;
+    font-size: clamp(18px, 2.4vw, 24px);
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+
+  .hero .lead {
+    margin: 24px auto 0;
+    max-width: 620px;
+    font-size: clamp(18px, 2.2vw, 22px);
+    color: var(--ink);
+  }
+
+  .platform-row {
+    margin-top: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .chip {
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    background: var(--pill-bg);
+    border: 1px solid var(--rule);
+    font-size: 13.5px;
+    color: var(--muted);
+    font-family: var(--mono);
+  }
+
+  .cta-row {
+    margin-top: 36px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 48px;
+    padding: 0 28px;
+    border-radius: var(--radius-pill);
+    font-size: 15.5px;
+    font-weight: 600;
+    transition: transform 0.18s var(--ease), background-color 0.18s ease, opacity 0.18s ease;
+  }
+
+  .btn:active { transform: scale(0.98); }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .btn-primary:hover { opacity: 0.88; }
+
+  .btn-ghost {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-edge);
+    color: var(--ink);
+    backdrop-filter: blur(12px);
+  }
+
+  .btn-ghost:hover { background: var(--glass-bg-hover); }
+
+  /* Section Common */
+  section {
+    padding: 56px 0;
+  }
+
+  .sec-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .sec-head h2 {
+    margin: 0;
+    font-size: clamp(24px, 3.2vw, 32px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .sec-head p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14.5px;
+    max-width: 520px;
+  }
+
+  /* Glass Card */
+  .card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-edge);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+
+  /* Preview Skeleton Grid */
+  .preview-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .preview-card {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .shot-slot {
+    position: relative;
+    width: 100%;
+    border-radius: var(--radius-md);
+    background: var(--skeleton-bg);
+    border: 1px solid var(--rule);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .shot-slot.ratio-desktop { aspect-ratio: 16 / 10; }
+  .shot-slot.ratio-tablet { aspect-ratio: 4 / 3; }
+
+  .shot-slot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Interactive Split Compare & Tab Decks */
+  .compare-card {
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+
+  .deck-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .deck-header2 {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .deck-title h3 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 600;
+  }
+
+  .deck-title p {
+    margin: 3px 0 0;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+
+  .tab-strip {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 4px;
+    border-radius: var(--radius-pill);
+    background: var(--pill-bg);
+    border: 1px solid var(--rule);
+  }
+
+  .tab-btn {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--font);
+    font-size: 12.5px;
+    font-weight: 500;
+    padding: 6px 13px;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease;
+  }
+
+  .tab-btn:hover { color: var(--ink); }
+
+  .tab-btn.active {
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 600;
+  }
+
+  .compare-stage {
+    position: relative;
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    isolation: isolate;
+    background: transparent;
+    user-select: none;
+    touch-action: pan-y;
+    cursor: ew-resize;
+  }
+
+  .compare-stage img {
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+    display: block;
+  }
+
+  .compare-stage .compare-before {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+  }
+
+  .compare-before {
+    z-index: 2;
+    clip-path: inset(0 50% 0 0);
+  }
+
+  .compare-divider {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.72) 10%, rgba(255, 255, 255, 0.72) 90%, transparent);
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.22);
+    z-index: 4;
+    pointer-events: none;
+  }
+
+  .compare-knob {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 22px;
+    height: 36px;
+    margin: -18px 0 0 -11px;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow:
+      0 1px 3px rgba(0, 0, 0, 0.14),
+      0 6px 16px rgba(0, 0, 0, 0.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    transition: transform 0.2s var(--ease), background-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .compare-knob::before,
+  .compare-knob::after {
+    content: '';
+    width: 1.5px;
+    height: 11px;
+    border-radius: var(--radius-pill);
+    background: rgba(21, 23, 26, 0.62);
+  }
+
+  .compare-stage:hover .compare-knob {
+    background: #FFFFFF;
+    box-shadow:
+      0 2px 6px rgba(0, 0, 0, 0.18),
+      0 8px 20px rgba(0, 0, 0, 0.22);
+    transform: scale(1.06);
+  }
+
+  .compare-stage.is-dragging .compare-knob {
+    background: #FFFFFF;
+    transform: scale(0.96);
+  }
+
+  .compare-badge {
+    position: absolute;
+    top: 14px;
+    z-index: 3;
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    background: rgba(18, 19, 22, 0.68);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #F4F5F7;
+    font-size: 12px;
+    font-weight: 500;
+    pointer-events: none;
+  }
+
+  .compare-badge.left { left: 14px; }
+  .compare-badge.right { right: 14px; }
+
+  .deck-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 20px;
+  }
+
+  .deck-card {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .deck-card.wide {
+    grid-column: 1 / -1;
+  }
+
+  .deck-shot {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--skeleton-bg);
+    border: 1px solid var(--rule);
+  }
+
+  .deck-shot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: opacity 0.2s ease;
+  }
+
+  /* Minimal Pure-Color Wireframe Skeleton */
+  .wf {
+    width: 84%;
+    height: 78%;
+    border-radius: 12px;
+    background: var(--skeleton-card);
+    border: 1px solid var(--rule);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .wf-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .wf-dots {
+    display: flex;
+    gap: 5px;
+  }
+
+  .wf-dots i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--skeleton-accent);
+    display: block;
+  }
+
+  .wf-pill {
+    width: 74px;
+    height: 8px;
+    border-radius: 4px;
+    background: var(--skeleton-line);
+  }
+
+  .wf-split {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 42% 1fr;
+    gap: 14px;
+    align-items: center;
+  }
+
+  .wf-cover {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 12px;
+    background: var(--skeleton-line);
+    border: 1px solid var(--rule);
+  }
+
+  .wf-cover.vinyl { border-radius: 50%; }
+
+  .wf-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .wf-line {
+    height: 9px;
+    border-radius: 5px;
+    background: var(--skeleton-line);
+  }
+
+  .wf-line.hi { width: 78%; background: var(--skeleton-accent); }
+  .wf-line.md { width: 62%; }
+  .wf-line.sm { width: 46%; }
+
+  .wf-wall {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    align-content: center;
+  }
+
+  .wf-tile {
+    aspect-ratio: 1 / 1;
+    border-radius: 8px;
+    background: var(--skeleton-line);
+  }
+
+  .wf-center {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .wf-bar {
+    height: 20px;
+    border-radius: 10px;
+    background: var(--skeleton-line);
+  }
+
+  .preview-meta {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .preview-meta h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .preview-tag {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--muted);
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    background: var(--pill-bg);
+    white-space: nowrap;
+  }
+
+  .preview-desc {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+
+  /* Mobile & Foldable Sub-Grid */
+  .mobile-preview-grid {
+    margin-top: 18px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.45fr;
+    gap: 18px;
+  }
+
+  .shot-slot.ratio-phone {
+    aspect-ratio: 9 / 16;
+    max-height: 360px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .wf-phone {
+    width: 68%;
+    height: 86%;
+    border-radius: 16px;
+    background: var(--skeleton-card);
+    border: 1px solid var(--rule);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .wf-phone .wf-notch {
+    width: 36%;
+    height: 6px;
+    margin: 0 auto;
+    border-radius: 3px;
+    background: var(--skeleton-accent);
+  }
+
+  /* Features Bento Grid */
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .bento.faq-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bento-card {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .bento-card h3 {
+    margin: 0;
+    font-size: 16.5px;
+    font-weight: 600;
+  }
+
+  .bento-card p {
+    margin: 0;
+    font-size: 13.8px;
+    color: var(--muted);
+  }
+
+  .bento-tag {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* Download Grid */
+  .dl-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .dl-status {
+    font-size: 13.5px;
+    color: var(--muted);
+    font-family: var(--mono);
+  }
+
+  .dl-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .dl-card {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .dl-card h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .dl-arch {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .dl-req {
+    font-size: 12.8px;
+    color: var(--muted);
+    margin: 8px 0 0;
+  }
+
+  .dl-file {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--ink);
+    background: var(--pill-bg);
+    padding: 4px 8px;
+    border-radius: 6px;
+    word-break: break-all;
+  }
+
+  .dl-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    border-radius: var(--radius-pill);
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-size: 13px;
+    font-weight: 600;
+    transition: opacity 0.18s ease;
+  }
+
+  .dl-btn:hover { opacity: 0.88; }
+
+  .dl-notes {
+    margin-top: 18px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    align-items: start;
+  }
+
+  details.note-box {
+    background: var(--glass-bg);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+
+  details.note-box summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--ink);
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  details.note-box summary::-webkit-details-marker { display: none; }
+  details.note-box summary::after { content: "+"; font-family: var(--mono); color: var(--muted); }
+  details.note-box[open] summary::after { content: "−"; }
+
+  details.note-box .note-body {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--rule);
+    line-height: 1.65;
+  }
+
+  details.note-box code {
+    font-family: var(--mono);
+    font-size: 12px;
+    background: var(--pill-bg);
+    padding: 2px 6px;
+    border-radius: 5px;
+    color: var(--ink);
+  }
+
+  /* Sponsor */
+  .sponsor-card {
+    padding: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .sponsor-card h2 {
+    margin: 0 0 6px;
+    font-size: 22px;
+  }
+
+  .sponsor-card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--rule);
+    padding: 36px 0 calc(36px + env(safe-area-inset-bottom));
+    margin-top: 24px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .foot-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .foot-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .foot-links a:hover { color: var(--ink); }
+
+  .foot-legal {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--rule);
+    font-size: 12px;
+    line-height: 1.7;
+    opacity: 0.85;
+  }
+
+  /* Responsive */
+  @media (max-width: 980px) {
+    .dl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .mobile-preview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .mobile-preview-grid .tablet-span { grid-column: 1 / -1; }
+    .dl-notes { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 720px) {
+    .topbar-inner { display: flex; justify-content: space-between; }
+    .nav-links, .nav-cta { display: none; }
+    .menu-toggle { display: inline-flex; }
+    .preview-grid,
+    .mobile-preview-grid,
+    .deck-grid,
+    .bento,
+    .bento.faq-grid,
+    .dl-grid { grid-template-columns: 1fr; }
+    .hero { padding-top: calc(var(--nav-h) + env(safe-area-inset-top) + 42px); }
+  }
 </style>
 </head>
 <body>
+
+<div class="ambient" aria-hidden="true">
+  <div class="glow glow-1"></div>
+  <div class="glow glow-2"></div>
+</div>
+
 <nav class="topbar" aria-label="页面导航">
-  <a class="tb-brand" href="#" aria-label="回到顶部"><img src="app.svg?v=2" alt="">泠音乐</a>
-  <div class="tb-links">
-    <div class="tb-nav" id="tb-nav">
-    <a href="#showcase">播放页</a>
-    <a href="#library">主题</a>
-    <a href="#views">歌单</a>
-    <a href="#stage">歌词</a>
-    <a href="#control">设置</a>
-    <a href="#mobile">移动端</a>
-    <a href="#features">功能</a>
-    <a href="https://github.com/WanFengnie/LingMusic" rel="noopener">GitHub</a>
-    <a href="#sponsor">赞助</a>
+  <div class="topbar-inner">
+    <a class="brand" href="#">
+      <img src="app.svg?v=2" alt="泠音乐图标">
+      <span>泠音乐</span>
+    </a>
+    <div class="nav-links">
+      <a href="#preview">预览</a>
+      <a href="#features">特性</a>
+      <a href="#download">下载</a>
+      <a href="#sponsor">赞助</a>
     </div>
-    <a class="tb-cta" href="#download">下载</a>
-    <button class="tb-menu" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="tb-nav">
-      <svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      <svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-    </button>
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="切换深浅色主题" title="切换深浅色主题">
+        <svg id="themeIcon" viewBox="0 0 24 24"></svg>
+      </button>
+      <button class="icon-btn menu-toggle" id="menuBtn" type="button" aria-label="展开菜单" aria-expanded="false">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#preview">界面预览</a>
+    <a href="#features">核心特性</a>
+    <a href="#download">下载客户端</a>
+    <a href="#sponsor">赞助支持</a>
+    <a href="https://github.com/WanFengnie/LingMusic" rel="noopener">GitHub 仓库</a>
   </div>
 </nav>
 
-<header class="hero">
-<img class="logo" src="app.svg?v=2" alt="泠音乐 Ling Music 图标">
-<h1>泠音乐</h1>
-<div class="en">Ling Music</div>
-<p class="slogan"><span>现代跨平台音乐播放器</span> <span>(Windows & Android)</span></p>
+<main class="wrap">
+  <header class="hero">
+    <img class="hero-icon" src="app.png?v=2" alt="泠音乐 Ling Music">
+    <h1>泠音乐</h1>
+    <p class="subtitle-en">Ling Music</p>
+    <p class="lead">纯原生渲染的现代跨平台本地音乐播放器</p>
 
-<div class="badges">
-  <span class="badge">平台&nbsp;&nbsp;<b>Windows 10/11</b>&nbsp;<b>Android 8.0+</b></span>
-  <span class="badge">免费</span>
-</div>
-
-<div class="cta">
-  <a class="btn btn-primary" href="https://github.com/WanFengnie/LingMusic/releases" rel="noopener">⬇ 前往 Releases 下载</a>
-  <a class="btn btn-ghost" href="https://github.com/WanFengnie/LingMusic" rel="noopener">GitHub 仓库</a>
-</div>
-<a class="scroll-hint" href="#showcase" aria-label="向下滚动查看界面预览">
-  <span>下滑看看</span>
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-</a>
-</header>
-
-<main>
-<section id="showcase">
-  <div class="eyebrow2">Windows 桌面端</div>
-  <h2>一张封面 一种氛围</h2>
-  <p class="lead">背景跟随封面自适应取色</p>
-  <p class="lead">背景样式：流光、流沙、静态 | 封面样式：圆角、黑胶唱片、像素</p>
-  <div class="tabs" role="tablist" aria-label="封面样式">
-    <button class="tab on" role="tab" aria-selected="true" data-cap="圆角封面|流沙">圆角封面</button>
-    <button class="tab" role="tab" aria-selected="false" data-cap="黑胶唱片|流光">黑胶唱片</button>
-    <button class="tab" role="tab" aria-selected="false" data-cap="像素封面|流沙">像素封面</button>
-  </div>
-  <div class="stage">
-    <img class="on" src="img/desktop-rounded.webp" fetchpriority="high" width="1600" height="1119" alt="泠音乐桌面端播放页：圆角封面与歌词">
-    <img data-src="img/desktop-vinyl.webp" width="1600" height="1119" loading="lazy" alt="泠音乐桌面端播放页：黑胶唱片封面">
-    <img data-src="img/desktop-pixel.webp" width="1600" height="1119" loading="lazy" alt="泠音乐桌面端播放页：像素封面、逐字歌词与注音翻译">
-  </div>
-  <p class="caption">圆角封面|流沙</p>
-</section>
-
-<section id="library">
-  <div class="eyebrow">主题</div>
-  <h2>浮岛与扁平</h2>
-  <p class="lead">两种界面主题 本地歌单可集中管理你添加的歌曲与红心收藏</p>
-  <div class="tabs" role="tablist" aria-label="界面主题">
-    <button class="tab on" role="tab" aria-selected="true" data-cap="浮岛主题">浮岛主题</button>
-    <button class="tab" role="tab" aria-selected="false" data-cap="扁平化主题">扁平化主题</button>
-    <button class="tab" role="tab" aria-selected="false" data-cap="本地歌单管理">本地歌单</button>
-  </div>
-  <div class="stage">
-    <img class="on" src="img/desktop-home.webp" width="1600" height="1119" loading="lazy" alt="泠音乐桌面端歌曲列表：浮岛主题">
-    <img data-src="img/desktop-list-flat.webp" width="1600" height="1119" loading="lazy" alt="泠音乐桌面端首页：扁平化主题">
-    <img data-src="img/desktop-local.webp" width="1600" height="1119" loading="lazy" alt="泠音乐桌面端本地歌单">
-  </div>
-  <p class="caption">浮岛主题</p>
-</section>
-
-<section id="views">
-  <div class="eyebrow">歌单陈列</div>
-  <h2>列表、磁贴与海报</h2>
-  <p class="lead">在线本地共用同一套界面 歌单可按列表、磁贴或海报墙陈列</p>
-  <div class="tabs" role="tablist" aria-label="陈列方式">
-    <button class="tab on" role="tab" aria-selected="true" data-cap="列表视图">列表</button>
-    <button class="tab" role="tab" aria-selected="false" data-cap="磁贴视图">磁贴</button>
-    <button class="tab" role="tab" aria-selected="false" data-cap="海报视图">海报</button>
-  </div>
-  <div class="stage">
-    <img class="on" src="img/desktop-list-island.webp" width="1600" height="1119" loading="lazy" alt="泠音乐桌面端歌单：列表">
-    <img data-src="img/desktop-tiles.webp" width="1600" height="1119" loading="lazy" alt="泠音乐桌面端歌单：磁贴">
-    <img data-src="img/desktop-poster.webp" width="1600" height="1119" loading="lazy" alt="泠音乐桌面端歌单：海报">
-  </div>
-  <p class="caption">列表</p>
-</section>
-
-<section id="stage">
-  <div class="eyebrow">歌词模式</div>
-  <h2>歌词也是一场演出</h2>
-  <p class="lead">歌词模式提供九种特效 闲置时可自动沉浸，点击恢复</p>
-  <div class="tabs" role="tablist" aria-label="歌词特效">
-    <button class="tab on" role="tab" aria-selected="true" data-cap="霓虹">霓虹</button>
-    <button class="tab" role="tab" aria-selected="false" data-cap="打字机">打字机</button>
-    <button class="tab" role="tab" aria-selected="false" data-cap="弹跳">弹跳</button>
-    <button class="tab" role="tab" aria-selected="false" data-cap="自动沉浸">自动沉浸</button>
-    <button class="tab" role="tab" aria-selected="false" data-cap="更多">更多</button>
-  </div>
-  <div class="stage">
-    <img class="on" src="img/desktop-stage-neon.webp" width="1600" height="1119" loading="lazy" alt="泠音乐桌面端仅歌词模式：霓虹特效">
-    <img data-src="img/desktop-stage-typewriter.webp" width="1600" height="1119" loading="lazy" alt="泠音乐桌面端仅歌词模式：打字机特效">
-    <img data-src="img/desktop-stage-bounce.webp" width="1600" height="1119" loading="lazy" alt="泠音乐桌面端仅歌词模式：弹跳特效">
-    <img data-src="img/desktop-stage-immersive.webp" width="1600" height="1119" loading="lazy" alt="泠音乐桌面端仅歌词模式：自动沉浸">
-    <div class="more" data-bg="img/desktop-stage-immersive-clean.webp"><h3>更多特效</h3><p>歌词模式共九种特效，下载后即可体验</p><a class="btn btn-primary" href="https://github.com/WanFengnie/LingMusic/releases" rel="noopener">⬇ 前往 Releases 下载</a></div>
-  </div>
-  <p class="caption">霓虹</p>
-</section>
-
-<section id="control">
-  <div class="eyebrow">播放与设置</div>
-  <h2>个性化设置</h2>
-  <p class="lead">播放队列、播放设置与全局设置</p>
-  <div class="tabs" role="tablist" aria-label="播放与设置">
-    <button class="tab on" role="tab" aria-selected="true" data-cap="播放队列 · 可搜索、管理">播放队列</button>
-    <button class="tab" role="tab" aria-selected="false" data-cap="播放设置 · 播放、声音、歌词分页">播放设置</button>
-    <button class="tab" role="tab" aria-selected="false" data-cap="全局设置 · 界面风格、材质与显示">全局设置</button>
-  </div>
-  <div class="stage">
-    <img class="on" src="img/desktop-queue.webp" width="1600" height="1119" loading="lazy" alt="泠音乐桌面端播放队列">
-    <img data-src="img/desktop-playsettings.webp" width="1600" height="1119" loading="lazy" alt="泠音乐桌面端播放设置">
-    <img data-src="img/desktop-settings.webp" width="1600" height="1119" loading="lazy" alt="泠音乐桌面端设置">
-  </div>
-  <p class="caption">播放队列 · 可搜索、管理</p>
-</section>
-
-<section id="mobile">
-  <div class="eyebrow2">Android 移动端</div>
-  <h2>同样的，但随处可用</h2>
-  <div class="phones">
-    <figure><img src="img/phone-home.webp" width="600" height="1338" loading="lazy" alt="泠音乐手机端首页：浮岛主题"><figcaption>浮岛主题</figcaption></figure>
-    <figure><img src="img/phone-home-purple.webp" width="600" height="1338" loading="lazy" alt="泠音乐手机端首页：扁平主题"><figcaption>扁平主题</figcaption></figure>
-    <figure><img src="img/phone-local.webp" width="600" height="1338" loading="lazy" alt="泠音乐手机端本地歌单"><figcaption>本地歌单</figcaption></figure>
-  </div>
-  <div class="phones">
-    <figure><img src="img/phone-lyrics-ruby.webp" width="600" height="1338" loading="lazy" alt="泠音乐手机端歌词页"><figcaption>歌词页</figcaption></figure>
-    <figure><img src="img/phone-queue.webp" width="600" height="1338" loading="lazy" alt="泠音乐手机端播放队列"><figcaption>播放队列</figcaption></figure>
-    <figure><img src="img/phone-settings.webp" width="600" height="1338" loading="lazy" alt="泠音乐手机端设置"><figcaption>设置</figcaption></figure>
-  </div>
-  <div class="lands">
-    <figure><img src="img/phone-landscape-2.webp" width="1600" height="675" loading="lazy" alt="泠音乐手机横屏歌词"><figcaption>横屏歌词</figcaption></figure>
-  </div>
-</section>
-
-<section id="large">
-  <div class="eyebrow">平板与折叠</div>
-  <h2>屏幕和内容舒展</h2>
-  <div class="pair">
-    <figure><img src="img/tablet-home.webp" width="1400" height="1186" loading="lazy" alt="泠音乐平板首页"><figcaption>大屏首页</figcaption></figure>
-    <figure><img src="img/tablet-nowplaying.webp" width="1400" height="1186" loading="lazy" alt="泠音乐平板播放页"><figcaption>播放页</figcaption></figure>
-    <figure><img src="img/tablet-lyrics.webp" width="1400" height="1186" loading="lazy" alt="泠音乐平板仅歌词模式"><figcaption>歌词模式</figcaption></figure>
-    <figure><img src="img/tablet-playlist.webp" width="1400" height="1186" loading="lazy" alt="泠音乐平板歌单详情"><figcaption>歌单</figcaption></figure>
-    <figure><img src="img/tablet-flow.webp" width="1400" height="1186" loading="lazy" alt="泠音乐折叠"><figcaption>折叠</figcaption></figure>
-    <figure><img src="img/tablet-queue.webp" width="1400" height="1186" loading="lazy" alt="泠音乐平板播放队列"><figcaption>播放队列</figcaption></figure>
-  </div>
-</section>
-
-<section id="features">
-  <h2>功能</h2>
-  <div class="grid">
-    <div class="cell"><h3>本地曲库</h3><p>支持主流音频格式：FLAC、WAV、AIFF、APE、MP3、AAC / M4A、OPUS、OGG、WMA。标签、音频标签（标题、艺人、专辑）可在程序内编辑并写回文件。</p></div>
-    <div class="cell"><h3>歌词设置</h3><p>逐字歌词；日文歌词罗马音/平假名/片假名注音；双语翻译对照；偏移、字号、字重可调；非当前句的字号、透明度、模糊可分别设置</p></div>
-    <div class="cell"><h3>主题与背景</h3><p>扁平化、浮岛两种主题；流光、流沙、纯色背景；动态流动：自然流动、平缓呼吸、静态沉浸；仅歌词模式/舞台模式支持九种特效与闲置自动沉浸；强调色可跟随封面或自定义</p></div>
-    <div class="cell"><h3>适配</h3><p>适配Windows正常窗口、桌面歌词窗口、迷你播放器窗口，可关闭到系统托盘；安卓手机、平板、折叠屏及悬停形态</p></div>
-    <div class="cell"><h3>播放与声音</h3><p>倍速播放、定时关闭、快捷键、输出设备更改、无缝播放、淡入淡出、音量均衡、均衡器、Windows音频独占、Android 14+ 支持 USB 解码器直出</p></div>
-    <div class="cell"><h3>数据留在本机</h3><p>只读取手动添加的文件夹，不全盘扫描；无遥测、无行为追踪、无广告</p></div>
-  </div>
-</section>
-
-<section id="download">
-  <h2>下载</h2>
-  <div class="dl">
-    <div class="cell">
-      <h3>Windows</h3>
-      <p>Windows 10 及以上 · x64<br>选择 zip 文件，解压后运行 Ling.exe</p>
+    <div class="platform-row" aria-label="支持平台">
+      <span class="chip">Windows x64 / ARM64</span>
+      <span class="chip">Android</span>
+      <span class="chip">macOS</span>
+      <span class="chip">iOS</span>
     </div>
-    <div class="cell">
-      <h3>Android</h3>
-      <p>Android 8.0 及以上 · ARM64<br>选择 apk 文件，直接安装</p>
-    </div>
-  </div>
-  <div class="cta">
-    <a class="btn btn-primary" href="https://github.com/WanFengnie/LingMusic/releases" rel="noopener">⬇ 前往 Releases 下载</a>
-    <a class="btn btn-ghost" href="https://github.com/WanFengnie/LingMusic" rel="noopener">GitHub 仓库</a>
-  </div>
-</section>
 
-<section id="sponsor">
-  <h2>赞助</h2>
-  <p class="lead">如果泠音乐对你有帮助，欢迎通过爱发电支持作者，谢谢喵</p>
-  <div class="cta">
-    <a class="btn btn-primary" href="https://afdian.com/a/Wanfengnie" rel="noopener">♥ 爱发电赞助</a>
-  </div>
-</section>
+    <div class="cta-row">
+      <a class="btn btn-primary" id="heroDownloadBtn" href="#download" data-ver="">立即下载</a>
+      <a class="btn btn-ghost" href="https://github.com/WanFengnie/LingMusic" rel="noopener">GitHub 仓库</a>
+    </div>
+  </header>
+
+  <section id="preview">
+    <div class="sec-head">
+      <h2>界面与交互对比</h2>
+    </div>
+
+    <!-- 1. Split Compare Slider -->
+    <article class="card compare-card">
+      <div class="deck-header">
+        <div class="deck-title">
+          <h3>整体UI</h3>
+        </div>
+        <div class="tab-strip" role="tablist" aria-label="滑杆对比模式">
+          <button class="tab-btn active" type="button" data-compare="theme">浅色 ⇄ 深色</button>
+          <button class="tab-btn" type="button" data-compare="style">浮岛 ⇄ 扁平</button>
+          <button class="tab-btn" type="button" data-compare="backdrop">流沙 ⇄ 流光背景</button>
+        </div>
+      </div>
+
+      <div class="compare-stage" id="compareStage">
+        <img id="compareAfter" src="img/v26-main-island-dark.webp" alt="对比右侧视图" loading="eager">
+        <img id="compareBefore" class="compare-before" src="img/v26-main-island-light.webp" alt="对比左侧视图" loading="eager">
+        <span class="compare-badge left" id="compareLeftLabel">浮岛 · 浅色</span>
+        <span class="compare-badge right" id="compareRightLabel">浮岛 · 深色</span>
+        <div class="compare-divider" id="compareDivider">
+          <div class="compare-knob" aria-hidden="true"></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2. Tab Card Decks -->
+    <div class="deck-grid">
+      <article class="card deck-card">
+        <div class="deck-header2" style="margin-bottom:0">
+          <div class="deck-title">
+            <h3>播放页</h3>
+          </div>
+          <div class="tab-strip" data-deck="np">
+            <button class="tab-btn active" type="button" data-src="img/v26-np-rounded.webp">圆角</button>
+            <button class="tab-btn" type="button" data-src="img/v26-np-vinyl.webp">黑胶</button>
+            <button class="tab-btn" type="button" data-src="img/v26-np-pixel.webp">像素</button>
+            <button class="tab-btn" type="button" data-src="img/v26-np-sand.webp">流沙</button>
+            <button class="tab-btn" type="button" data-src="img/v26-np-solid.webp">流光</button>
+          </div>
+        </div>
+        <div class="deck-shot">
+          <img id="deck-np" src="img/v26-np-rounded.webp" alt="播放页外观切换" loading="lazy">
+        </div>
+      </article>
+
+      <article class="card deck-card">
+        <div class="deck-header2" style="margin-bottom:0">
+          <div class="deck-title">
+            <h3>画布与歌词舞台</h3>
+          </div>
+          <div class="tab-strip" data-deck="stage">
+            <button class="tab-btn active" type="button" data-src="img/v26-main-canvas-list.webp">画布</button>
+            <button class="tab-btn" type="button" data-src="img/v26-stage-flow.webp">舞台·流光</button>
+            <button class="tab-btn" type="button" data-src="img/v26-stage-neon.webp">舞台·霓虹</button>
+            <button class="tab-btn" type="button" data-src="img/v26-stage-typewriter.webp">舞台·打字机</button>
+            <button class="tab-btn" type="button" data-src="img/v26-stage-scatter.webp">舞台·星散</button>
+          </div>
+        </div>
+        <div class="deck-shot">
+          <img id="deck-stage" src="img/v26-main-canvas-list.webp" alt="画布与仅歌词舞台切换" loading="lazy">
+        </div>
+      </article>
+
+      <article class="card deck-card wide">
+        <div class="deck-header" style="margin-bottom:0">
+          <div class="deck-title">
+            <h3>玻璃材质与参数调节</h3>
+          </div>
+          <div class="tab-strip" data-deck="glass">
+            <button class="tab-btn active" type="button" data-src="img/v26-glass-live-default.webp">毛玻璃·默认</button>
+            <button class="tab-btn" type="button" data-src="img/v26-glass-live-clear.webp">毛玻璃·高透</button>
+            <button class="tab-btn" type="button" data-src="img/v26-glass-live-frost.webp">毛玻璃·磨砂</button>
+            <button class="tab-btn" type="button" data-src="img/v26-glass-liquid-default.webp">液态玻璃·默认</button>
+            <button class="tab-btn" type="button" data-src="img/v26-glass-liquid-clear.webp">液态·强折射</button>
+            <button class="tab-btn" type="button" data-src="img/v26-glass-liquid-frost.webp">液态·磨砂</button>
+          </div>
+        </div>
+        <div class="deck-shot">
+          <img id="deck-glass" src="img/v26-glass-live-default.webp" alt="玻璃材质与参数对比" loading="lazy">
+        </div>
+      </article>
+    </div>
+
+    <!-- 3. Mobile & Foldable Slots (awaiting mobile real-device shots) -->
+    <div class="mobile-preview-grid">
+      <article class="card preview-card">
+        <div class="shot-slot ratio-phone" data-slot="mobile-home">
+          <div class="wf-phone" aria-hidden="true">
+            <div class="wf-notch"></div>
+            <div class="wf-line hi" style="width:60%"></div>
+            <div class="wf-cover" style="border-radius:10px"></div>
+            <div class="wf-line md"></div>
+            <div class="wf-line sm"></div>
+          </div>
+        </div>
+        <div class="preview-meta">
+          <h3>手机端曲库与首页</h3>
+          <span class="preview-tag">Android / iOS</span>
+        </div>
+        <p class="preview-desc">🚧施工中</p>
+      </article>
+
+      <article class="card preview-card">
+        <div class="shot-slot ratio-phone" data-slot="mobile-lyrics">
+          <div class="wf-phone" aria-hidden="true">
+            <div class="wf-notch"></div>
+            <div class="wf-cover vinyl" style="width:64%;margin:4px auto"></div>
+            <div class="wf-line hi" style="width:76%;margin:0 auto"></div>
+            <div class="wf-line md" style="width:58%;margin:0 auto"></div>
+          </div>
+        </div>
+        <div class="preview-meta">
+          <h3>移动端播放</h3>
+          <span class="preview-tag">Android / iOS</span>
+        </div>
+        <p class="preview-desc">🚧施工中</p>
+      </article>
+
+      <article class="card preview-card tablet-span">
+        <div class="shot-slot ratio-tablet" data-slot="tablet-fold">
+          <div class="wf" aria-hidden="true">
+            <div class="wf-top"><div class="wf-dots"><i></i><i></i></div><div class="wf-pill"></div></div>
+            <div class="wf-split">
+              <div class="wf-cover"></div>
+              <div class="wf-lines">
+                <div class="wf-line hi"></div>
+                <div class="wf-line md"></div>
+                <div class="wf-line sm"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="preview-meta">
+          <h3>平板与折叠屏形态</h3>
+          <span class="preview-tag">Tablet / Foldable</span>
+        </div>
+        <p class="preview-desc">🚧施工中</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="sec-head">
+      <h2>核心特性</h2>
+    </div>
+
+    <div class="bento">
+      <article class="card bento-card">
+        <span class="bento-tag">Library</span>
+        <h3>本地播放</h3>
+        <p>支持主流音频格式： FLAC、WAV、AIFF、APE、MP3、AAC / M4A、OPUS、OGG、WMA；支持编辑音频标签并写回文件</p>
+      </article>
+
+      <article class="card bento-card">
+        <span class="bento-tag">Appearance</span>
+        <h3>风格、色彩与材质</h3>
+        <p>提供扁平、浮岛、画布三种风格；主界面支持浅色、深色、跟随系统与封面取色；圆角封面、黑胶唱片、像素封面三种样式；实时毛玻璃与液态玻璃模糊度与透明度可调，并支持低性能降级；界面缩放与播放控件大小自由调整</p>
+      </article>
+
+      <article class="card bento-card">
+        <span class="bento-tag">Lyrics</span>
+        <h3>逐字歌词与歌词模式</h3>
+        <p>支持逐字歌词、内置算法日文罗马音/假名注音与双语翻译对照；非当前句字号、透明度与模糊独立可调；歌词模式提供九种舞台特效</p>
+      </article>
+
+      <article class="card bento-card">
+        <span class="bento-tag">Audio</span>
+        <h3>声音与输出控制</h3>
+        <p>支持倍速播放、定时关闭、输出设备切换、无缝播放、淡入淡出、音量均衡与均衡器；支持 Windows 音频独占与 Android 14+ USB 解码器直出</p>
+      </article>
+
+      <article class="card bento-card">
+        <span class="bento-tag">Cross-Platform</span>
+        <h3>全端适配</h3>
+        <p>桌面端支持独立桌面歌词、迷你播放窗与系统托盘；移动端适配手机、平板、折叠屏悬停与高刷屏幕</p>
+      </article>
+
+      <article class="card bento-card">
+        <span class="bento-tag">Privacy</span>
+        <h3>数据隐私</h3>
+        <p>配置、曲库索引与封面缓存全部保存于本地系统目录或应用沙箱，无遥测、无广告、无行为追踪；支持设置导出与导入迁移</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="download">
+    <div class="sec-head">
+      <h2>下载</h2>
+      <p>唯一官方发布源为 GitHub Releases 与 本官网</p>
+    </div>
+
+    <div class="dl-banner">
+      <span class="dl-status" id="dlStatus">正在读取版本清单…</span>
+      <a class="btn btn-ghost" style="height:34px;padding:0 14px;font-size:13px" href="https://github.com/WanFengnie/LingMusic/releases" rel="noopener">历史版本</a>
+    </div>
+
+    <div class="dl-grid">
+      <article class="card dl-card" data-channel="windows-x64" data-asset="LingMusic-v{ver}.zip">
+        <div>
+          <h3>Windows</h3>
+          <div class="dl-arch">x64</div>
+          <p class="dl-req">Windows 10 及以上</p>
+        </div>
+        <a class="dl-btn" href="https://github.com/WanFengnie/LingMusic/releases/latest" rel="noopener">下载最新版</a>
+      </article>
+
+      <article class="card dl-card" data-channel="windows-arm64" data-asset="LingMusic-v{ver}-win-arm64.zip">
+        <div>
+          <h3>Windows</h3>
+          <div class="dl-arch">ARM64</div>
+          <p class="dl-req">Windows 10 / 11 ARM64</p>
+        </div>
+        <a class="dl-btn" href="https://github.com/WanFengnie/LingMusic/releases/latest" rel="noopener">下载最新版</a>
+      </article>
+
+      <article class="card dl-card" data-channel="android" data-asset="LingMusic-v{ver}.apk">
+        <div>
+          <h3>Android</h3>
+          <div class="dl-arch">ARM64</div>
+          <p class="dl-req">Android 8.0 (API 26) 及以上</p>
+        </div>
+        <a class="dl-btn" href="https://github.com/WanFengnie/LingMusic/releases/latest" rel="noopener">下载最新版</a>
+      </article>
+
+      <article class="card dl-card" data-channel="macos-arm64" data-asset="LingMusic-v{ver}-mac-arm64.dmg">
+        <div>
+          <h3>macOS</h3>
+          <div class="dl-arch">Apple Silicon</div>
+          <p class="dl-req">macOS 14.0 及以上</p>
+        </div>
+        <a class="dl-btn" href="https://github.com/WanFengnie/LingMusic/releases/latest" rel="noopener">下载最新版</a>
+      </article>
+
+      <article class="card dl-card" data-channel="ios" data-asset="LingMusic-v{ver}.ipa">
+        <div>
+          <h3>iOS</h3>
+          <div class="dl-arch">ARM64</div>
+          <p class="dl-req">iOS 15.0 及以上</p>
+        </div>
+        <a class="dl-btn" href="https://github.com/WanFengnie/LingMusic/releases/latest" rel="noopener">下载最新版</a>
+      </article>
+    </div>
+
+    <div class="dl-notes">
+      <details class="note-box">
+        <summary>Windows 首次运行提示</summary>
+        <div class="note-body">
+          未购买商业代码签名证书，首次启动可能触发 SmartScreen 提示。下载 zip 后右键压缩包「属性 → 勾选解除锁定 → 确定」再解压即可，或在弹窗点「更多信息 → 仍要运行」。
+        </div>
+      </details>
+
+      <details class="note-box">
+        <summary>macOS 首次打开提示</summary>
+        <div class="note-body">
+          未经过苹果公证，首次打开若提示拦截或“已损坏”，请在终端执行 <code>xattr -cr /Applications/Ling.app</code> 后再双击打开。
+        </div>
+      </details>
+
+      <details class="note-box">
+        <summary>iOS 侧载安装说明</summary>
+        <div class="note-body">
+          未上架 App Store，需使用侧载/自签工具安装 <code>.ipa</code>；安装后在系统「设置 → 通用 → VPN 与设备管理」信任证书并按需开启「开发者模式」。
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section id="sponsor">
+    <div class="card sponsor-card">
+      <div>
+        <h2>赞助支持</h2>
+        <p>软件完全免费；如果泠音乐对你有帮助，可以通过爱发电支持作者持续维护</p>
+      </div>
+      <a class="btn btn-primary" href="https://afdian.com/a/Wanfengnie" rel="noopener">前往爱发电赞助</a>
+    </div>
+  </section>
 </main>
 
 <footer>
-  <div>
-    <a href="https://github.com/WanFengnie/LingMusic" rel="noopener">GitHub</a> ·
-    <a href="https://github.com/WanFengnie/LingMusic/releases" rel="noopener">Releases</a> ·
-    <a href="https://afdian.com/a/Wanfengnie" rel="noopener">赞助</a> ·
-    <a href="https://github.com/WanFengnie/LingMusic/blob/main/THIRD-PARTY-NOTICES.md" rel="noopener">第三方声明</a>
+  <div class="wrap foot-inner">
+    <div>
+      Copyright &copy; 2026 <a href="https://github.com/WanFengnie" rel="noopener">WanFengnie</a>. All rights reserved.
+    </div>
+    <div class="foot-links">
+      <a href="https://github.com/WanFengnie/LingMusic" rel="noopener">GitHub</a>
+      <a href="https://github.com/WanFengnie/LingMusic/releases" rel="noopener">Releases</a>
+      <a href="https://github.com/WanFengnie/LingMusic/issues" rel="noopener">反馈 Issue</a>
+    </div>
   </div>
-  <div class="disc">
-    泠音乐主体为本地音乐播放器 在线内容版权归相应平台及版权方所有 请尊重版权 支持正版
-  </div>
-  <div class="disc">
-    页面截图中出现的歌曲、封面与歌词仅作界面展示之用 版权归各自权利人所有
-  </div>
-  <div style="margin-top:10px">© 2026 WanFengnie · 泠音乐 Ling Music</div>
 </footer>
 
 <script>
-(function(){
-  var hint=document.querySelector('.scroll-hint');
-  addEventListener('scroll',function(){hint.classList.toggle('off',scrollY>60)},{passive:true});
-  var bar=document.querySelector('.topbar'),menu=bar.querySelector('.tb-menu');
-  function setMenu(o){bar.classList.toggle('open',o);menu.setAttribute('aria-expanded',o);menu.setAttribute('aria-label',o?'关闭导航菜单':'打开导航菜单')}
-  menu.addEventListener('click',function(){setMenu(!bar.classList.contains('open'))});
-  bar.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setMenu(false)})});
-  document.addEventListener('click',function(e){if(!bar.contains(e.target))setMenu(false)});
-  addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false)});
-  // Start the next screenshots several screens ahead on slow connections.
-  // Keep src + native lazy loading as the fallback when observers are unavailable.
-  if('IntersectionObserver' in window){
-    var preload=new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){
-        if(!entry.isIntersecting)return;
-        if(entry.target.fetchPriority!=='high'&&entry.target.getBoundingClientRect().top>innerHeight*2)entry.target.fetchPriority='low';
-        entry.target.loading='eager';
-        preload.unobserve(entry.target);
-      });
-    },{rootMargin:Math.max(3000,innerHeight*4)+'px 0px'});
-    var upcoming=new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){
-        if(!entry.isIntersecting)return;
-        entry.target.fetchPriority='high';
-        upcoming.unobserve(entry.target);
-      });
-    },{rootMargin:innerHeight+'px 0px'});
-    var screenshots=document.querySelectorAll('img[loading="lazy"][src]');
-    screenshots.forEach(function(image){upcoming.observe(image)});
-    var first=Array.from(document.querySelectorAll('.stage img.on[src]')).slice(0,2);
-    Promise.all(first.map(function(image){
-      image.fetchPriority='high';
-      image.loading='eager';
-      return new Promise(function(resolve){
-        if(image.complete)return resolve();
-        function done(){image.removeEventListener('load',done);image.removeEventListener('error',done);resolve()}
-        image.addEventListener('load',done);
-        image.addEventListener('error',done);
-      });
-    })).then(function(){screenshots.forEach(function(image){preload.observe(image)})});
+(function () {
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('themeBtn');
+  var themeIcon = document.getElementById('themeIcon');
+  var menuBtn = document.getElementById('menuBtn');
+  var mobileMenu = document.getElementById('mobileMenu');
+
+  function renderThemeIcon() {
+    var isDark = root.dataset.theme === 'dark';
+    themeIcon.innerHTML = isDark
+      ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>'
+      : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
   }
-  document.querySelectorAll('.tabs').forEach(function(box){
-    var s=box.parentNode,tabs=box.querySelectorAll('.tab'),imgs=s.querySelectorAll('.stage img,.stage .more'),cap=s.querySelector('.caption');
-    var request=0;
-    function loadImage(x){
-      var src=x.dataset.src||x.dataset.bg||x.getAttribute('src');
-      if(!src)return Promise.resolve();
-      if(x._loading)return x._loading;
-      var image=x.tagName==='IMG'?x:new Image();
-      x._loading=new Promise(function(resolve,reject){
-        image.onload=function(){
-          image.onload=image.onerror=null;
-          var decoded=image.decode?image.decode().catch(function(){}):Promise.resolve();
-          decoded.then(function(){
-            if(x.dataset.bg)x.style.backgroundImage='url("'+src+'")';
-            resolve();
-          });
-        };
-        image.onerror=function(){
-          image.onload=image.onerror=null;
-          x._loading=null;
-          reject(new Error('Image failed to load'));
-        };
-        image.loading='eager';
-        image.src=src;
-      });
-      return x._loading;
+
+  renderThemeIcon();
+
+  themeBtn.addEventListener('click', function () {
+    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('ling-theme', next); } catch (e) {}
+    renderThemeIcon();
+  });
+
+  menuBtn.addEventListener('click', function () {
+    var open = mobileMenu.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  mobileMenu.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      mobileMenu.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // Split Compare Slider
+  var comparePresets = {
+    theme: {
+      before: 'img/v26-main-island-light.webp',
+      after: 'img/v26-main-island-dark.webp',
+      left: '浮岛 · 浅色',
+      right: '浮岛 · 深色',
+      desc: '拖动中间滑杆，对比同一歌单在浮岛浅色与浮岛深色模式下的光影与材质'
+    },
+    style: {
+      before: 'img/v26-main-island-cover.webp',
+      after: 'img/v26-main-flat-cover.webp',
+      left: '浮岛 · 封面取色',
+      right: '扁平 · 封面取色',
+      ratio: 100,
+      desc: '同一封面取色下，对比浮岛悬浮模块与扁平一体化延伸两种界面风格'
+    },
+    backdrop: {
+      before: 'img/v26-compare-sand.webp',
+      after: 'img/v26-compare-flow.webp',
+      left: '流沙背景',
+      right: '流光背景',
+      desc: '同一播放页与像素封面下，对比细腻流沙与流光渐变两种背景材质'
     }
-    tabs.forEach(function(t,i){
-      t.addEventListener('click',function(){
-        var current=++request;
-        s.setAttribute('aria-busy','true');
-        loadImage(imgs[i]).then(function(){
-          if(current!==request)return;
-          tabs.forEach(function(x,j){x.classList.toggle('on',i===j);x.setAttribute('aria-selected',i===j)});
-          imgs.forEach(function(x,j){x.classList.toggle('on',i===j)});
-          cap.textContent=t.dataset.cap;
-        }).catch(function(){
-          // Keep the current image and selected tab when a request fails.
-        }).finally(function(){if(current===request)s.removeAttribute('aria-busy')});
+  };
+
+  var stage = document.getElementById('compareStage');
+  var beforeImg = document.getElementById('compareBefore');
+  var afterImg = document.getElementById('compareAfter');
+  var divider = document.getElementById('compareDivider');
+  var leftLabel = document.getElementById('compareLeftLabel');
+  var rightLabel = document.getElementById('compareRightLabel');
+  var compareDesc = document.getElementById('compareDesc');
+
+  var compareRatio = 50;
+
+  function setCompareRatio(pct) {
+    pct = Math.max(0, Math.min(100, pct));
+    compareRatio = pct;
+    var w = stage ? stage.clientWidth : 0;
+    if (w > 0) {
+      var px = Math.round((w * pct) / 100);
+      beforeImg.style.clipPath = 'inset(0 ' + (w - px) + 'px 0 0)';
+      afterImg.style.clipPath = 'inset(0 0 0 ' + px + 'px)';
+      divider.style.left = px + 'px';
+    } else {
+      beforeImg.style.clipPath = 'inset(0 ' + (100 - pct) + '% 0 0)';
+      afterImg.style.clipPath = 'inset(0 0 0 ' + pct + '%)';
+      divider.style.left = pct + '%';
+    }
+  }
+
+  if (stage) {
+    setCompareRatio(compareRatio);
+    window.addEventListener('resize', function () { setCompareRatio(compareRatio); });
+    var dragging = false;
+    function updateFromClientX(clientX) {
+      var rect = stage.getBoundingClientRect();
+      if (rect.width <= 0) return;
+      setCompareRatio(((clientX - rect.left) / rect.width) * 100);
+    }
+    stage.addEventListener('pointerdown', function (e) {
+      dragging = true;
+      stage.classList.add('is-dragging');
+      stage.setPointerCapture(e.pointerId);
+      updateFromClientX(e.clientX);
+    });
+    stage.addEventListener('pointermove', function (e) {
+      if (dragging) updateFromClientX(e.clientX);
+    });
+    stage.addEventListener('pointerup', function () {
+      dragging = false;
+      stage.classList.remove('is-dragging');
+    });
+    stage.addEventListener('pointercancel', function () {
+      dragging = false;
+      stage.classList.remove('is-dragging');
+    });
+  }
+
+  document.querySelectorAll('[data-compare]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var key = btn.getAttribute('data-compare');
+      var preset = comparePresets[key];
+      if (!preset) return;
+      btn.parentElement.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      beforeImg.src = preset.before;
+      afterImg.src = preset.after;
+      leftLabel.textContent = preset.left;
+      rightLabel.textContent = preset.right;
+      setCompareRatio(typeof preset.ratio === 'number' ? preset.ratio : 50);
+      if (compareDesc) compareDesc.textContent = preset.desc;
+    });
+  });
+
+  // Tab Card Decks
+  document.querySelectorAll('.tab-strip[data-deck]').forEach(function (strip) {
+    var deckId = 'deck-' + strip.getAttribute('data-deck');
+    var targetImg = document.getElementById(deckId);
+    strip.querySelectorAll('.tab-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        strip.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        if (targetImg) targetImg.src = btn.getAttribute('data-src');
       });
     });
   });
+
+  // Load latest.json manifest
+  fetch('latest.json', { cache: 'no-cache' })
+    .then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    })
+    .then(function (data) {
+      var channels = data && data.channels;
+      if (!channels) return;
+      var firstVer = '';
+      document.querySelectorAll('.dl-card[data-channel]').forEach(function (card) {
+        var ch = channels[card.getAttribute('data-channel')];
+        if (!ch) return;
+        if (!firstVer && ch.version) firstVer = ch.version;
+        var btn = card.querySelector('.dl-btn');
+        var assetTpl = card.getAttribute('data-asset');
+        if (btn && ch.version && assetTpl) {
+          var filename = assetTpl.replace('{ver}', ch.version);
+          btn.href = 'https://github.com/WanFengnie/LingMusic/releases/download/v' + ch.version + '/' + filename;
+          btn.textContent = '下载 v' + ch.version;
+        } else if (btn && ch.url) {
+          btn.href = ch.url;
+        }
+      });
+      if (firstVer) {
+        document.getElementById('dlStatus').textContent = '当前最新版本：v' + firstVer;
+        document.getElementById('heroVerTag').textContent = 'v' + firstVer;
+      }
+    })
+    .catch(function () {
+      document.getElementById('dlStatus').textContent = '当前展示最新发行版通道';
+    });
 })();
 </script>
-
 </body>
 </html>

@@ -3,35 +3,12 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://lingmusic.cruxs.net/</loc>
-    <lastmod>2026-10-21</lastmod>
-    <image:image><image:loc>https://lingmusic.cruxs.net/img/desktop-home.webp</image:loc></image:image>
-    <image:image><image:loc>https://lingmusic.cruxs.net/img/desktop-list-flat.webp</image:loc></image:image>
-    <image:image><image:loc>https://lingmusic.cruxs.net/img/desktop-list-island.webp</image:loc></image:image>
-    <image:image><image:loc>https://lingmusic.cruxs.net/img/desktop-local.webp</image:loc></image:image>
-    <image:image><image:loc>https://lingmusic.cruxs.net/img/desktop-pixel.webp</image:loc></image:image>
-    <image:image><image:loc>https://lingmusic.cruxs.net/img/desktop-playsettings.webp</image:loc></image:image>
-    <image:image><image:loc>https://lingmusic.cruxs.net/img/desktop-poster.webp</image:loc></image:image>
-    <image:image><image:loc>https://lingmusic.cruxs.net/img/desktop-queue.webp</image:loc></image:image>
-    <image:image><image:loc>https://lingmusic.cruxs.net/img/desktop-rounded.webp</image:loc></image:image>
-    <image:image><image:loc>https://lingmusic.cruxs.net/img/desktop-settings.webp</image:loc></image:image>
-    <image:image><image:loc>https://lingmusic.cruxs.net/img/desktop-stage-bounce.webp</image:loc></image:image>
-    <image:image><image:loc>https://lingmusic.cruxs.net/img/desktop-stage-immersive.webp</image:loc></image:image>
-    <image:image><image:loc>https://lingmusic.cruxs.net/img/desktop-stage-neon.webp</image:loc></image:image>
-    <image:image><image:loc>https://lingmusic.cruxs.net/img/desktop-stage-typewriter.webp</image:loc></image:image>
-    <image:image><image:loc>https://lingmusic.cruxs.net/img/desktop-tiles.webp</image:loc></image:image>
-    <image:image><image:loc>https://lingmusic.cruxs.net/img/desktop-vinyl.webp</image:loc></image:image>
-    <image:image><image:loc>https://lingmusic.cruxs.net/img/phone-home-purple.webp</image:loc></image:image>
-    <image:image><image:loc>https://lingmusic.cruxs.net/img/phone-home.webp</image:loc></image:image>
-    <image:image><image:loc>https://lingmusic.cruxs.net/img/phone-landscape-2.webp</image:loc></image:image>
-    <image:image><image:loc>https://lingmusic.cruxs.net/img/phone-local.webp</image:loc></image:image>
-    <image:image><image:loc>https://lingmusic.cruxs.net/img/phone-lyrics-ruby.webp</image:loc></image:image>
-    <image:image><image:loc>https://lingmusic.cruxs.net/img/phone-queue.webp</image:loc></image:image>
-    <image:image><image:loc>https://lingmusic.cruxs.net/img/phone-settings.webp</image:loc></image:image>
-    <image:image><image:loc>https://lingmusic.cruxs.net/img/tablet-flow.webp</image:loc></image:image>
-    <image:image><image:loc>https://lingmusic.cruxs.net/img/tablet-home.webp</image:loc></image:image>
-    <image:image><image:loc>https://lingmusic.cruxs.net/img/tablet-lyrics.webp</image:loc></image:image>
-    <image:image><image:loc>https://lingmusic.cruxs.net/img/tablet-nowplaying.webp</image:loc></image:image>
-    <image:image><image:loc>https://lingmusic.cruxs.net/img/tablet-playlist.webp</image:loc></image:image>
-    <image:image><image:loc>https://lingmusic.cruxs.net/img/tablet-queue.webp</image:loc></image:image>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://lingmusic.cruxs.net/app.png?v=2</image:loc>
+      <image:title>泠音乐 Ling Music 图标</image:title>
+    </image:image>
   </url>
 </urlset>
