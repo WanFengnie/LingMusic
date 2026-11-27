@@ -1383,6 +1383,84 @@ try {
 
   .foot-legal a:hover { color: var(--ink); }
 
+  /* Lightbox */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(12, 13, 16, 0.86);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+
+  .lightbox.open { display: flex; }
+
+  .lightbox-inner {
+    position: relative;
+    max-width: min(1160px, 94vw);
+    max-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .lightbox-img {
+    max-width: 100%;
+    max-height: 80vh;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+    object-fit: contain;
+    background: #121316;
+  }
+
+  .lightbox-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    color: #ECECEE;
+    font-size: 13.5px;
+  }
+
+  .lightbox-btn {
+    height: 32px;
+    padding: 0 12px;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.1);
+    color: #FFFFFF;
+    font-family: var(--font);
+    font-size: 12.5px;
+    cursor: pointer;
+    transition: background-color 0.18s ease;
+  }
+
+  .lightbox-btn:hover { background: rgba(255, 255, 255, 0.2); }
+
+  .lightbox-close {
+    position: fixed;
+    top: max(18px, env(safe-area-inset-top));
+    right: 18px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.12);
+    color: #FFFFFF;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .lightbox-close:hover { background: rgba(255, 255, 255, 0.24); }
+
   /* Responsive */
   @media (max-width: 980px) {
     .dl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1814,7 +1892,7 @@ try {
 
     <p class="dl-platform-note">
       <strong>平台规划与边界：</strong>未来计划支持 <strong>Linux</strong> 与 <strong>Android TV</strong> 端。<br>
-      <strong>校验与网络提示：</strong>下载直链托管于 GitHub Releases，若国内下载较慢建议开启代理或前往「历史版本」页获取；下载后可在 Releases 页面核对安装包校验信息（SHA-256）。
+      <strong>校验与网络提示：</strong>下载直链托管于 GitHub Releases，若国内下载较慢建议开启代理；另外可以前往「历史版本」页获取 下载后可在 Releases 页面核对安装包校验信息（SHA-256）
     </p>
   </section>
 
@@ -1841,9 +1919,9 @@ try {
     </div>
   </div>
   <div class="wrap foot-legal">
-    本软件为闭源免费软件，著作权归 WanFengnie 所有，严禁未经许可的商业分发、二次打包或牟利。致谢第三方开源组件：<a href="https://github.com/AvaloniaUI/Avalonia" rel="noopener">Avalonia UI</a>（MIT）、<a href="https://github.com/naudio/NAudio" rel="noopener">NAudio</a>（MIT）、<a href="https://github.com/mono/taglib-sharp" rel="noopener">TagLibSharp</a>（LGPL-2.1），随包组件按各自原许可证执行，详见
-    <a href="https://github.com/WanFengnie/LingMusic/blob/main/THIRD-PARTY-NOTICES.md" rel="noopener">THIRD-PARTY-NOTICES.md</a>；本软件按现状提供，完整协议与免责边界见
-    <a href="https://github.com/WanFengnie/LingMusic#%E9%A1%B9%E7%9B%AE%E5%8D%8F%E8%AE%AE" rel="noopener">项目协议</a>。
+    本软件为闭源免费软件，著作权归 <a href="https://github.com/WanFengnie" rel="noopener">WanFengnie（镜花水月）</a> 所有，严禁未经许可的商业分发、二次打包或牟利<br>致谢第三方开源组件：<a href="https://github.com/AvaloniaUI/Avalonia" rel="noopener">Avalonia UI</a>（MIT）、<a href="https://github.com/naudio/NAudio" rel="noopener">NAudio</a>（MIT）、<a href="https://github.com/mono/taglib-sharp" rel="noopener">TagLibSharp</a>（LGPL-2.1），随包组件按各自原许可证执行，详见
+    <a href="https://github.com/WanFengnie/LingMusic/blob/main/THIRD-PARTY-NOTICES.md" rel="noopener">THIRD-PARTY-NOTICES.md</a><br>本软件按现状提供，完整协议与免责边界见
+    <a href="https://github.com/WanFengnie/LingMusic#%E9%A1%B9%E7%9B%AE%E5%8D%8F%E8%AE%AE" rel="noopener">项目协议</a>
   </div>
 </footer>
 
