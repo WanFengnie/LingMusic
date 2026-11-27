@@ -774,6 +774,58 @@ try {
     transition: opacity 0.2s ease;
   }
 
+  .compare-stage img {
+    transition: opacity 0.2s ease;
+  }
+
+  .compare-stage.is-loading img,
+  .deck-shot.is-loading img {
+    opacity: 0.45;
+  }
+
+  .shot-loader {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 6;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 15px;
+    border-radius: var(--radius-pill);
+    background: rgba(18, 19, 22, 0.76);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    color: #F4F5F7;
+    font-size: 12.5px;
+    font-weight: 500;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.94);
+    transition: opacity 0.18s ease, transform 0.18s var(--ease);
+  }
+
+  .compare-stage.is-loading .shot-loader,
+  .deck-shot.is-loading .shot-loader {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  .shot-spinner {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.26);
+    border-top-color: #FFFFFF;
+    animation: shot-spin 0.7s linear infinite;
+  }
+
+  @keyframes shot-spin {
+    to { transform: rotate(360deg); }
+  }
+
   /* Minimal Pure-Color Wireframe Skeleton */
   .wf {
     width: 84%;
@@ -1645,6 +1697,44 @@ try {
     });
   }
 
+  function ensureShotLoader(container) {
+    if (!container) return;
+    if (!container.querySelector('.shot-loader')) {
+      var el = document.createElement('div');
+      el.className = 'shot-loader';
+      el.setAttribute('aria-hidden', 'true');
+      el.innerHTML = '<span class="shot-spinner"></span><span>加载中…</span>';
+      container.appendChild(el);
+    }
+  }
+
+  function loadSwapImages(container, items) {
+    if (!container) return;
+    ensureShotLoader(container);
+    var seq = (container._loadSeq = (container._loadSeq || 0) + 1);
+    items.forEach(function (item) {
+      if (item.img && item.src) item.img.src = item.src;
+    });
+    var pending = items.filter(function (item) {
+      return item.img && !item.img.complete;
+    });
+    if (pending.length === 0) {
+      container.classList.remove('is-loading');
+      return;
+    }
+    container.classList.add('is-loading');
+    var remaining = pending.length;
+    function done() {
+      if (container._loadSeq !== seq) return;
+      remaining -= 1;
+      if (remaining <= 0) container.classList.remove('is-loading');
+    }
+    pending.forEach(function (item) {
+      item.img.addEventListener('load', done, { once: true });
+      item.img.addEventListener('error', done, { once: true });
+    });
+  }
+
   document.querySelectorAll('[data-compare]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var key = btn.getAttribute('data-compare');
@@ -1652,8 +1742,10 @@ try {
       if (!preset) return;
       btn.parentElement.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.remove('active'); });
       btn.classList.add('active');
-      beforeImg.src = preset.before;
-      afterImg.src = preset.after;
+      loadSwapImages(stage, [
+        { img: beforeImg, src: preset.before },
+        { img: afterImg, src: preset.after }
+      ]);
       leftLabel.textContent = preset.left;
       rightLabel.textContent = preset.right;
       setCompareRatio(typeof preset.ratio === 'number' ? preset.ratio : 50);
@@ -1665,11 +1757,14 @@ try {
   document.querySelectorAll('.tab-strip[data-deck]').forEach(function (strip) {
     var deckId = 'deck-' + strip.getAttribute('data-deck');
     var targetImg = document.getElementById(deckId);
+    var shotBox = targetImg ? targetImg.closest('.deck-shot') : null;
     strip.querySelectorAll('.tab-btn').forEach(function (btn) {
       btn.addEventListener('click', function () {
         strip.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.remove('active'); });
         btn.classList.add('active');
-        if (targetImg) targetImg.src = btn.getAttribute('data-src');
+        if (targetImg) {
+          loadSwapImages(shotBox, [{ img: targetImg, src: btn.getAttribute('data-src') }]);
+        }
       });
     });
   });
