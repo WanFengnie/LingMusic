@@ -1225,11 +1225,17 @@ try {
     .deck-grid,
     .bento,
     .bento.faq-grid,
-    .dl-grid { grid-template-columns: 1fr; }
+    .dl-grid { grid-template-columns: minmax(0, 1fr); }
     .hero { padding-top: calc(var(--nav-h) + env(safe-area-inset-top) + 42px); }
     .compare-card,
-    .deck-card { padding: 14px; }
+    .deck-card { padding: 14px; min-width: 0; max-width: 100%; }
+    .deck-header,
+    .deck-header2 { min-width: 0; max-width: 100%; }
     .tab-strip {
+      display: flex;
+      width: fit-content;
+      max-width: 100%;
+      min-width: 0;
       flex-wrap: nowrap;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
