@@ -1858,12 +1858,13 @@ try {
         }
       });
       if (firstVer) {
-        document.getElementById('dlStatus').textContent = '当前最新版本：v' + firstVer;
-        document.getElementById('heroVerTag').textContent = 'v' + firstVer;
+        var dlStatus = document.getElementById('dlStatus');
+        if (dlStatus) dlStatus.textContent = '当前最新版本：v' + firstVer;
       }
     })
     .catch(function () {
-      document.getElementById('dlStatus').textContent = '当前展示最新发行版通道';
+      var dlStatus = document.getElementById('dlStatus');
+      if (dlStatus) dlStatus.textContent = '当前展示最新发行版通道';
     });
 })();
 </script>
