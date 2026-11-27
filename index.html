@@ -1533,6 +1533,7 @@ try {
         <div class="compare-divider" id="compareDivider">
           <div class="compare-knob" aria-hidden="true"></div>
         </div>
+        <button class="compare-zoom" id="compareZoomBtn" type="button" aria-label="放大查看对比图">放大查看</button>
       </div>
     </article>
 
@@ -1724,8 +1725,8 @@ try {
 
       <article class="card bento-card">
         <span class="bento-tag">Privacy</span>
-        <h3>数据隐私</h3>
-        <p>配置、曲库索引与封面缓存全部保存于本地系统目录或应用沙箱，无遥测、无广告、无行为追踪；支持设置导出与导入迁移</p>
+        <h3>数据本地化与零遥测</h3>
+        <p>配置、曲库索引与封面缓存全本地存储（不上传任何外部服务）；仅扫描选定目录，不执行全盘遍历；Windows 凭据采用 DPAPI 加密，零遥测、零广告、零行为追踪；支持设置导出迁移</p>
       </article>
     </div>
   </section>
@@ -1812,7 +1813,8 @@ try {
     </div>
 
     <p class="dl-platform-note">
-      <strong>平台规划与边界：</strong>未来计划支持 <strong>Linux</strong> 与 <strong>Android TV</strong> 端
+      <strong>平台规划与边界：</strong>未来计划支持 <strong>Linux</strong> 与 <strong>Android TV</strong> 端。<br>
+      <strong>校验与网络提示：</strong>下载直链托管于 GitHub Releases，若国内下载较慢建议开启代理或前往「历史版本」页获取；下载后可在 Releases 页面核对安装包校验信息（SHA-256）。
     </p>
   </section>
 
@@ -2220,6 +2222,9 @@ try {
 
   var compareZoomBtn = document.getElementById('compareZoomBtn');
   if (compareZoomBtn) {
+    compareZoomBtn.addEventListener('pointerdown', function (e) {
+      e.stopPropagation();
+    });
     compareZoomBtn.addEventListener('click', function (e) {
       e.stopPropagation();
       openLightbox([
