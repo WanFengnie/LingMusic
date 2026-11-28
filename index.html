@@ -831,7 +831,8 @@ try {
     object-fit: contain;
   }
 
-  .deck-shot.is-phone {
+  .deck-shot.is-phone,
+  .deck-shot.is-tablet {
     aspect-ratio: auto;
     height: 460px;
     display: flex;
@@ -844,7 +845,12 @@ try {
     overflow: visible;
   }
 
-  .deck-shot.is-phone img {
+  .deck-shot.is-tablet {
+    height: 520px;
+  }
+
+  .deck-shot.is-phone img,
+  .deck-shot.is-tablet img {
     width: auto;
     height: 100%;
     max-width: 100%;
@@ -853,11 +859,16 @@ try {
     box-shadow: 0 14px 36px rgba(0, 0, 0, 0.22), 0 0 0 1px rgba(0, 0, 0, 0.08);
   }
 
+  .deck-shot.is-tablet img {
+    border-radius: 14px;
+  }
+
   .deck-shot.is-phone img[src*="ios-island"] {
     border-radius: 26px;
   }
 
-  [data-theme="dark"] .deck-shot.is-phone img {
+  [data-theme="dark"] .deck-shot.is-phone img,
+  [data-theme="dark"] .deck-shot.is-tablet img {
     box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.1);
   }
 
@@ -1815,10 +1826,10 @@ try {
             <h3>曲库与首页</h3>
           </div>
           <div class="tab-strip" data-deck="mobile-home" role="tablist" aria-label="手机端曲库与首页切换">
-            <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-src="img/v26-phone-home-canvas.webp">画布</button>
             <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v26-phone-playlist-light.webp">浅色</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v26-phone-playlist-dark.webp">深色</button>
             <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v26-phone-playlist-cover.webp">取色</button>
-            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v26-phone-playlist-dark.webp">纯黑</button>
+            <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-src="img/v26-phone-home-canvas.webp">画布</button>
           </div>
         </div>
         <div class="deck-shot is-phone">
@@ -1849,7 +1860,7 @@ try {
           </div>
           <div class="tab-strip" data-deck="mobile-lyrics" role="tablist" aria-label="移动端歌词与背景切换">
             <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-src="img/v26-phone-lyrics-ruby.webp">注音</button>
-            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v26-phone-lyrics-karaoke.webp">扫光</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v26-phone-lyrics-karaoke.webp">舞台</button>
             <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v26-phone-lyrics-sand.webp">流沙</button>
             <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v26-phone-lyrics-flow.webp">流光</button>
           </div>
@@ -1875,25 +1886,24 @@ try {
         </div>
       </article>
 
-      <article class="card preview-card tablet-span">
-        <div class="shot-slot ratio-tablet" data-slot="tablet-fold">
-          <div class="wf" aria-hidden="true">
-            <div class="wf-top"><div class="wf-dots"><i></i><i></i></div><div class="wf-pill"></div></div>
-            <div class="wf-split">
-              <div class="wf-cover"></div>
-              <div class="wf-lines">
-                <div class="wf-line hi"></div>
-                <div class="wf-line md"></div>
-                <div class="wf-line sm"></div>
-              </div>
+      <article class="card deck-card tablet-span">
+        <div class="deck-header" style="margin-bottom:0">
+          <div class="deck-title">
+            <div class="preview-meta">
+              <h3>平板与折叠屏形态</h3>
+              <span class="preview-tag">Tablet / Foldable</span>
             </div>
           </div>
+          <div class="tab-strip" data-deck="tablet-fold" role="tablist" aria-label="平板与折叠屏形态切换">
+            <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-src="img/v26-tablet-split.webp">分栏播放</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v26-tablet-playlist.webp">歌单列表</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v26-tablet-lyrics.webp">仅歌词舞台</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v26-tablet-hover.webp">悬停画布</button>
+          </div>
         </div>
-        <div class="preview-meta">
-          <h3>平板与折叠屏形态</h3>
-          <span class="preview-tag">Tablet / Foldable</span>
+        <div class="deck-shot is-tablet">
+          <img id="deck-tablet-fold" src="img/v26-tablet-split.webp" alt="平板与折叠屏形态预览" loading="lazy">
         </div>
-        <p class="preview-desc">🚧施工中</p>
       </article>
     </div>
   </section>
