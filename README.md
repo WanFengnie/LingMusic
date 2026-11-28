@@ -124,8 +124,8 @@
 <summary>展开查看更多平板与折叠屏截图</summary>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-tablet-hover.webp" width="49%" alt="折叠屏悬停" />
   <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-tablet-playlist.webp" width="49%" alt="大屏歌单列表" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-tablet-hover.webp" width="49%" alt="折叠屏悬停" />
 </p>
 
 </details>
