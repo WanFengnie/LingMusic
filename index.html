@@ -833,11 +833,15 @@ try {
 
   .deck-shot.is-phone {
     aspect-ratio: auto;
-    height: 440px;
+    height: 460px;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 14px;
+    padding: 4px 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    overflow: visible;
   }
 
   .deck-shot.is-phone img {
@@ -846,6 +850,10 @@ try {
     max-width: 100%;
     object-fit: contain;
     border-radius: 26px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.22), 0 0 0 1px rgba(0, 0, 0, 0.08);
+  }
+
+  [data-theme="dark"] .deck-shot.is-phone img {
     box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.1);
   }
 
@@ -1079,8 +1087,16 @@ try {
   .mobile-preview-grid {
     margin-top: 18px;
     display: grid;
-    grid-template-columns: 1fr 1fr 1.45fr;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 18px;
+  }
+
+  .mobile-preview-grid .tablet-span {
+    grid-column: 1 / -1;
+  }
+
+  .mobile-preview-grid .tablet-span .shot-slot.ratio-tablet {
+    max-height: 360px;
   }
 
   .shot-slot.ratio-phone {
@@ -1790,20 +1806,14 @@ try {
     <!-- 3. Mobile Decks & Foldable Slot -->
     <div class="mobile-preview-grid">
       <article class="card deck-card">
-        <div class="deck-header" style="margin-bottom:0">
+        <div class="deck-header2" style="margin-bottom:0">
           <div class="deck-title">
-            <div class="preview-meta">
-              <h3>手机端曲库与首页</h3>
-              <span class="preview-tag">Android / iOS</span>
-            </div>
+            <h3>曲库与首页</h3>
           </div>
           <div class="tab-strip" data-deck="mobile-home" role="tablist" aria-label="手机端曲库与首页切换">
             <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-src="img/v26-phone-home-canvas.webp">画布</button>
-            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v26-phone-playlist-cover.webp">歌单·取色</button>
-            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v26-phone-playlist-dark.webp">歌单·纯黑</button>
-            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v26-phone-queue.webp">播放队列</button>
-            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v26-phone-menu.webp">歌曲菜单</button>
-            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v26-phone-ios-island.webp">iOS·灵动岛</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v26-phone-playlist-cover.webp">取色</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v26-phone-playlist-dark.webp">纯黑</button>
           </div>
         </div>
         <div class="deck-shot is-phone">
@@ -1812,24 +1822,50 @@ try {
       </article>
 
       <article class="card deck-card">
-        <div class="deck-header" style="margin-bottom:0">
+        <div class="deck-header2" style="margin-bottom:0">
           <div class="deck-title">
-            <div class="preview-meta">
-              <h3>移动端播放与歌词</h3>
-              <span class="preview-tag">Android / iOS</span>
-            </div>
+            <h3>播放页外观</h3>
           </div>
-          <div class="tab-strip" data-deck="mobile-np" role="tablist" aria-label="移动端播放与歌词切换">
+          <div class="tab-strip" data-deck="mobile-np" role="tablist" aria-label="移动端播放页外观切换">
             <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-src="img/v26-phone-np-rounded.webp">圆角</button>
             <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v26-phone-np-vinyl.webp">黑胶</button>
             <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v26-phone-np-pixel.webp">像素</button>
-            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v26-phone-lyrics-ruby.webp">逐字·注音</button>
-            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v26-phone-lyrics-karaoke.webp">逐字·扫光</button>
-            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v26-phone-lyrics-bilingual.webp">双语歌词</button>
           </div>
         </div>
         <div class="deck-shot is-phone">
-          <img id="deck-mobile-np" src="img/v26-phone-np-rounded.webp" alt="移动端播放与歌词预览" loading="lazy">
+          <img id="deck-mobile-np" src="img/v26-phone-np-rounded.webp" alt="移动端播放页外观预览" loading="lazy">
+        </div>
+      </article>
+
+      <article class="card deck-card">
+        <div class="deck-header2" style="margin-bottom:0">
+          <div class="deck-title">
+            <h3>歌词与注音</h3>
+          </div>
+          <div class="tab-strip" data-deck="mobile-lyrics" role="tablist" aria-label="移动端歌词与注音切换">
+            <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-src="img/v26-phone-lyrics-ruby.webp">注音</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v26-phone-lyrics-karaoke.webp">扫光</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v26-phone-lyrics-bilingual.webp">双语</button>
+          </div>
+        </div>
+        <div class="deck-shot is-phone">
+          <img id="deck-mobile-lyrics" src="img/v26-phone-lyrics-ruby.webp" alt="移动端歌词与注音预览" loading="lazy">
+        </div>
+      </article>
+
+      <article class="card deck-card">
+        <div class="deck-header2" style="margin-bottom:0">
+          <div class="deck-title">
+            <h3>队列与灵动岛</h3>
+          </div>
+          <div class="tab-strip" data-deck="mobile-extra" role="tablist" aria-label="移动端队列、菜单与灵动岛切换">
+            <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-src="img/v26-phone-queue.webp">队列</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v26-phone-menu.webp">菜单</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="img/v26-phone-ios-island.webp">灵动岛</button>
+          </div>
+        </div>
+        <div class="deck-shot is-phone">
+          <img id="deck-mobile-extra" src="img/v26-phone-queue.webp" alt="移动端队列、菜单与灵动岛预览" loading="lazy">
         </div>
       </article>
 
