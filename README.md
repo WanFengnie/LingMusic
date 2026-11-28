@@ -25,8 +25,6 @@
 
 ## 界面预览
 
-> 🚧施工中（目前已更新 Windows 桌面端截图，其余平台持续补充中）
-
 ### 桌面端（Windows / macOS）
 
 <p align="center">
@@ -88,31 +86,26 @@
 ### 手机端（Android / iOS）
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-phone-home-canvas.webp" width="24%" alt="手机端首页 · 画布" />
   <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-phone-np-rounded.webp" width="24%" alt="手机端播放页 · 圆角" />
   <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-phone-lyrics-ruby.webp" width="24%" alt="手机端歌词与注音" />
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-phone-queue.webp" width="24%" alt="手机端播放队列" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-phone-playlist-cover.webp" width="24%" alt="手机端 · 封面取色" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-phone-home-canvas.webp" width="24%" alt="手机端首页 · 画布" />
+  
 </p>
 
 <details>
 <summary>展开查看更多手机端截图</summary>
 
-#### 主题风格与灵动岛
+#### 更多
 <p align="center">
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-phone-playlist-light.webp" width="24%" alt="手机端 · 浅色模式" />
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-phone-playlist-cover.webp" width="24%" alt="手机端 · 封面取色" />
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-phone-playlist-dark.webp" width="24%" alt="手机端 · 纯黑模式" />
   <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-phone-ios-island.webp" width="24%" alt="iOS · 灵动岛实时活动" />
-</p>
-
-#### 播放页、歌词与菜单
-<p align="center">
+  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-phone-playlist-light.webp" width="24%" alt="手机端 · 浅色模式" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-phone-playlist-dark.webp" width="24%" alt="手机端 · 纯黑模式" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-phone-lyrics-karaoke.webp" width="24%" alt="手机端歌词 · 逐字扫光" />
   <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-phone-np-vinyl.webp" width="24%" alt="手机端播放页 · 黑胶唱片" />
   <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-phone-np-pixel.webp" width="24%" alt="手机端播放页 · 像素" />
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-phone-lyrics-karaoke.webp" width="24%" alt="手机端歌词 · 逐字扫光" />
   <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-phone-menu.webp" width="24%" alt="手机端 · 歌曲菜单" />
-</p>
-<p align="center">
+  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-phone-queue.webp" width="24%" alt="手机端播放队列" />
   <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-phone-lyrics-sand.webp" width="24%" alt="手机端歌词 · 流沙背景" />
   <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-phone-lyrics-flow.webp" width="24%" alt="手机端歌词 · 流光背景" />
 </p>
@@ -122,16 +115,17 @@
 ### 平板与折叠屏
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-tablet-split.webp" width="49%" alt="大屏分栏播放" />
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-tablet-hover.webp" width="49%" alt="折叠屏悬停画布" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-tablet-split.webp" width="49%" alt="大屏播放" />
+  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-tablet-lyrics.webp" width="49%" alt="大屏歌词舞台" />
+  
 </p>
 
 <details>
 <summary>展开查看更多平板与折叠屏截图</summary>
 
 <p align="center">
+  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-tablet-hover.webp" width="49%" alt="折叠屏悬停" />
   <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-tablet-playlist.webp" width="49%" alt="大屏歌单列表" />
-  <img src="https://raw.githubusercontent.com/WanFengnie/LingMusic/gh-pages/img/v26-tablet-lyrics.webp" width="49%" alt="大屏仅歌词舞台" />
 </p>
 
 </details>
