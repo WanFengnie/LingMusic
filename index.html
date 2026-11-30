@@ -502,29 +502,32 @@ try {
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    gap: 4px;
   }
 
   .support-pill {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    height: 32px;
-    padding: 0 13px;
-    border-radius: var(--radius-pill);
-    background: var(--pill-bg);
-    border: 1px solid var(--rule);
-    font-size: 12.5px;
+    height: 30px;
+    padding: 0 11px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
     font-weight: 500;
     color: var(--muted);
-    transition: transform 0.18s var(--ease), background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    transition: background-color 0.18s ease, color 0.18s ease;
   }
 
   .support-pill:hover {
     color: var(--ink);
-    background: var(--glass-bg-hover);
-    border-color: var(--glass-edge);
-    transform: translateY(-1px);
+    background: var(--pill-bg);
+  }
+
+  .support-sep {
+    width: 1px;
+    height: 12px;
+    background: var(--rule);
+    margin: 0 2px;
   }
 
   .support-pill svg {
@@ -1780,6 +1783,7 @@ try {
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.93 5.94 6.56.95-4.74 4.62 1.12 6.53L12 17.46l-5.87 3.08 1.12-6.53L2.51 9.39l6.56-.95L12 2.5z"/></svg>
         <span>点亮 GitHub Star</span>
       </a>
+      <span class="support-sep" aria-hidden="true"></span>
       <a class="support-pill heart" href="https://afdian.com/a/Wanfengnie" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
         <span>爱发电赞助</span>
