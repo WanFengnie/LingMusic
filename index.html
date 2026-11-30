@@ -496,34 +496,45 @@ try {
 
   .btn-ghost:hover { background: var(--glass-bg-hover); }
 
-  .hero-tip {
-    margin: 16px auto 0;
-    font-size: 13px;
-    color: var(--muted);
-    line-height: 1.6;
+  .hero-support {
+    margin: 18px auto 0;
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
   }
 
-  .hero-tip a {
+  .support-pill {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    gap: 6px;
+    height: 32px;
+    padding: 0 13px;
+    border-radius: var(--radius-pill);
+    background: var(--pill-bg);
+    border: 1px solid var(--rule);
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--muted);
+    transition: transform 0.18s var(--ease), background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+  }
+
+  .support-pill:hover {
     color: var(--ink);
-    text-decoration: underline;
-    text-decoration-color: var(--rule);
-    text-underline-offset: 3px;
-    transition: color 0.18s ease, text-decoration-color 0.18s ease;
+    background: var(--glass-bg-hover);
+    border-color: var(--glass-edge);
+    transform: translateY(-1px);
   }
 
-  .hero-tip a:hover {
-    text-decoration-color: currentColor;
-  }
-
-  .hero-tip svg {
+  .support-pill svg {
     width: 13px;
     height: 13px;
-    fill: #f5b942;
     flex-shrink: 0;
   }
+
+  .support-pill.star svg { fill: #f5b942; }
+  .support-pill.heart svg { fill: #fc3c44; }
 
   /* Section Common */
   section {
@@ -1463,25 +1474,65 @@ try {
     .faq-grid { grid-template-columns: 1fr; }
   }
 
-  /* Sponsor */
+  /* Sponsor & Support */
+  .support-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
   .sponsor-card {
     padding: 28px;
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
+    flex-direction: column;
     justify-content: space-between;
+    align-items: flex-start;
     gap: 20px;
   }
 
+  .sponsor-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .sponsor-badge {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--pill-bg);
+    border: 1px solid var(--rule);
+    flex-shrink: 0;
+  }
+
+  .sponsor-badge svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .sponsor-badge.star svg { fill: #f5b942; }
+  .sponsor-badge.heart svg { fill: #fc3c44; }
+
   .sponsor-card h2 {
-    margin: 0 0 6px;
-    font-size: 22px;
+    margin: 0;
+    font-size: 20px;
   }
 
   .sponsor-card p {
     margin: 0;
     color: var(--muted);
     font-size: 14px;
+    line-height: 1.65;
+  }
+
+  @media (max-width: 720px) {
+    .support-grid {
+      grid-template-columns: 1fr;
+    }
   }
 
   /* Footer */
@@ -1724,9 +1775,16 @@ try {
       <a class="btn btn-primary" id="heroDownloadBtn" href="#download" data-ver="">立即下载</a>
       <a class="btn btn-ghost" href="https://github.com/WanFengnie/LingMusic" rel="noopener">GitHub 仓库</a>
     </div>
-    <p class="hero-tip">
-      如果觉得好用，欢迎到 <a href="https://github.com/WanFengnie/LingMusic" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.93 5.94 6.56.95-4.74 4.62 1.12 6.53L12 17.46l-5.87 3.08 1.12-6.53L2.51 9.39l6.56-.95L12 2.5z"/></svg>GitHub 点亮 Star</a> 支持一下
-    </p>
+    <div class="hero-support" aria-label="支持泠音乐">
+      <a class="support-pill star" href="https://github.com/WanFengnie/LingMusic" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.93 5.94 6.56.95-4.74 4.62 1.12 6.53L12 17.46l-5.87 3.08 1.12-6.53L2.51 9.39l6.56-.95L12 2.5z"/></svg>
+        <span>点亮 GitHub Star</span>
+      </a>
+      <a class="support-pill heart" href="https://afdian.com/a/Wanfengnie" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        <span>爱发电赞助</span>
+      </a>
+    </div>
   </header>
 
   <section id="preview">
@@ -2135,12 +2193,31 @@ try {
   </section>
 
   <section id="sponsor">
-    <div class="card sponsor-card">
-      <div>
-        <h2>赞助支持</h2>
-        <p>软件完全免费；如果泠音乐对你有帮助，可以通过爱发电支持作者持续维护</p>
+    <div class="support-grid">
+      <div class="card sponsor-card">
+        <div>
+          <div class="sponsor-head">
+            <span class="sponsor-badge star" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 2.5l2.93 5.94 6.56.95-4.74 4.62 1.12 6.53L12 17.46l-5.87 3.08 1.12-6.53L2.51 9.39l6.56-.95L12 2.5z"/></svg>
+            </span>
+            <h2>点亮 Star</h2>
+          </div>
+          <p>如果泠音乐对你有帮助，欢迎到 GitHub 点亮一颗 Star，让更多喜欢本地无损播放器的朋友看到它</p>
+        </div>
+        <a class="btn btn-ghost" href="https://github.com/WanFengnie/LingMusic" target="_blank" rel="noopener">前往 GitHub 点 Star</a>
       </div>
-      <a class="btn btn-primary" href="https://afdian.com/a/Wanfengnie" rel="noopener">前往爱发电赞助</a>
+      <div class="card sponsor-card">
+        <div>
+          <div class="sponsor-head">
+            <span class="sponsor-badge heart" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            </span>
+            <h2>赞助支持</h2>
+          </div>
+          <p>软件完全免费、无广告；你的支持会直接帮助作者持续打磨音质、歌词舞台与跨平台体验</p>
+        </div>
+        <a class="btn btn-primary" href="https://afdian.com/a/Wanfengnie" target="_blank" rel="noopener">前往爱发电赞助</a>
+      </div>
     </div>
   </section>
 </main>
