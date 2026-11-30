@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="98" height="28" viewBox="0 0 98 28" role="img" aria-label="Download">
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="28" viewBox="0 0 108 28" role="img" aria-label="Download">
   <title>Download</title>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
@@ -6,7 +6,7 @@
       <stop offset="100%" stop-color="#FC3C44"/>
     </linearGradient>
   </defs>
-  <rect x="0.5" y="0.5" width="97" height="27" rx="7" fill="url(#bg)" stroke="#ffffff" stroke-opacity="0.2" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="107" height="27" rx="7" fill="url(#bg)" stroke="#ffffff" stroke-opacity="0.2" stroke-width="1"/>
   <g transform="translate(10, 7)" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
     <line x1="7" y1="2" x2="7" y2="9.2"/>
     <polyline points="4.1,6.5 7,9.5 9.9,6.5"/>
