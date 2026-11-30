@@ -496,30 +496,33 @@ try {
 
   .btn-ghost:hover { background: var(--glass-bg-hover); }
 
-  .btn-star svg {
-    width: 16px;
-    height: 16px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.8;
-    stroke-linejoin: round;
-    transition: transform 0.18s var(--ease), fill 0.18s ease, stroke 0.18s ease;
-  }
-
-  .btn-star:hover svg {
-    fill: #f5b942;
-    stroke: #f5b942;
-    transform: scale(1.08);
-  }
-
-  .btn-star .star-count {
-    font-family: var(--mono);
+  .hero-tip {
+    margin: 16px auto 0;
     font-size: 13px;
     color: var(--muted);
-    padding-left: 8px;
-    margin-left: 2px;
-    border-left: 1px solid var(--rule);
-    line-height: 1.1;
+    line-height: 1.6;
+  }
+
+  .hero-tip a {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--rule);
+    text-underline-offset: 3px;
+    transition: color 0.18s ease, text-decoration-color 0.18s ease;
+  }
+
+  .hero-tip a:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .hero-tip svg {
+    width: 13px;
+    height: 13px;
+    fill: #f5b942;
+    flex-shrink: 0;
   }
 
   /* Section Common */
@@ -1720,12 +1723,10 @@ try {
     <div class="cta-row">
       <a class="btn btn-primary" id="heroDownloadBtn" href="#download" data-ver="">立即下载</a>
       <a class="btn btn-ghost" href="https://github.com/WanFengnie/LingMusic" rel="noopener">GitHub 仓库</a>
-      <a class="btn btn-ghost btn-star" id="heroStarBtn" href="https://github.com/WanFengnie/LingMusic" target="_blank" rel="noopener" aria-label="在 GitHub 上为 LingMusic 点亮 Star">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.93 5.94 6.56.95-4.74 4.62 1.12 6.53L12 17.46l-5.87 3.08 1.12-6.53L2.51 9.39l6.56-.95L12 2.5z"/></svg>
-        <span>Star</span>
-        <span class="star-count" id="heroStarCount" hidden></span>
-      </a>
     </div>
+    <p class="hero-tip">
+      如果觉得好用，欢迎到 <a href="https://github.com/WanFengnie/LingMusic" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.93 5.94 6.56.95-4.74 4.62 1.12 6.53L12 17.46l-5.87 3.08 1.12-6.53L2.51 9.39l6.56-.95L12 2.5z"/></svg>GitHub 点亮 Star</a> 支持一下
+    </p>
   </header>
 
   <section id="preview">
@@ -2872,39 +2873,6 @@ try {
       if (dlStatus) dlStatus.textContent = '当前展示最新发行版通道';
       loadReleaseNotes('');
     });
-
-  // Load GitHub Star count for hero Star button
-  (function loadStarCount() {
-    var countEl = document.getElementById('heroStarCount');
-    if (!countEl) return;
-    function applyCount(n) {
-      if (typeof n !== 'number' || !isFinite(n) || n < 0) return;
-      countEl.textContent = n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k' : String(n);
-      countEl.hidden = false;
-    }
-    try {
-      var cached = sessionStorage.getItem('ling-repo-stars');
-      if (cached !== null) {
-        var parsed = parseInt(cached, 10);
-        if (!isNaN(parsed)) {
-          applyCount(parsed);
-          return;
-        }
-      }
-    } catch (e) {}
-    fetch('https://api.github.com/repos/WanFengnie/LingMusic', { headers: { Accept: 'application/vnd.github+json' } })
-      .then(function (res) {
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        return res.json();
-      })
-      .then(function (repo) {
-        if (repo && typeof repo.stargazers_count === 'number') {
-          try { sessionStorage.setItem('ling-repo-stars', String(repo.stargazers_count)); } catch (e) {}
-          applyCount(repo.stargazers_count);
-        }
-      })
-      .catch(function () {});
-  })();
 })();
 </script>
 </body>
