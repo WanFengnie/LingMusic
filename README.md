@@ -10,10 +10,10 @@
   <p>
     <a href="https://lingmusic.cruxs.net/"><img alt="Website" height="28" src="https://raw.githubusercontent.com/WanFengnie/LingMusic/assets/badges/website.svg?v=2" /></a>
     <a href="https://github.com/WanFengnie/LingMusic/releases"><img alt="Download" height="28" src="https://raw.githubusercontent.com/WanFengnie/LingMusic/assets/badges/download.svg?v=2" /></a>
-    <a href="https://github.com/WanFengnie/LingMusic"><img alt="GitHub Star" height="28" src="https://raw.githubusercontent.com/WanFengnie/LingMusic/assets/badges/star.svg?v=2" /></a>
     <img alt=".NET 10" height="28" src="https://raw.githubusercontent.com/WanFengnie/LingMusic/assets/badges/dotnet.svg?v=2" />
     <img alt="Avalonia 12.1.2" height="28" src="https://raw.githubusercontent.com/WanFengnie/LingMusic/assets/badges/avalonia.svg?v=2" />
   </p>
+  <p><sub>如果觉得好用，欢迎到 <a href="https://github.com/WanFengnie/LingMusic">GitHub</a> 点击右上角 <strong>Star</strong> 支持一下</sub></p>
 
 </div>
 
