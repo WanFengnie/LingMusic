@@ -13,9 +13,11 @@
     <img alt=".NET 10" height="28" src="https://raw.githubusercontent.com/WanFengnie/LingMusic/assets/badges/dotnet.svg?v=2" />
     <img alt="Avalonia 12.1.2" height="28" src="https://raw.githubusercontent.com/WanFengnie/LingMusic/assets/badges/avalonia.svg?v=2" />
   </p>
-  <p><sub>如果觉得好用，欢迎到 <a href="https://github.com/WanFengnie/LingMusic">GitHub</a> 点击右上角 <strong>Star</strong> 支持一下</sub></p>
 
 </div>
+
+> [!TIP]
+> 如果觉得泠音乐好用，欢迎点击右上角 **⭐ Star** 支持，或前往 [**爱发电**](https://afdian.com/a/Wanfengnie) 赞助作者持续维护。
 
 <div align="center">
   <p>
